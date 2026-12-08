@@ -1028,6 +1028,16 @@ form.add2{display:grid;gap:10px}
 .seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(26,26,46,.12)}
 .av{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:11px;font-weight:800}
 .av.l{background:#1565C0}.av.i{background:#C2185B}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 13px}
+.pcard{background:#fff;border-radius:12px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.08);border-top:4px solid #1565C0}
+.pcard.i{border-top-color:#C2185B}
+.pcard h4{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:7px}
+.pcard .av{width:26px;height:26px;font-size:12px}
+.prow{display:flex;justify-content:space-between;gap:6px;font-size:12.5px;padding:3px 0;color:#444}
+.prow b{color:var(--ink);white-space:nowrap}
+.pbal{margin-top:8px;padding:7px 8px;border-radius:8px;font-size:12.5px;text-align:center;font-weight:700}
+.pbal.plus{background:#dff3e4;color:#1d6b35}.pbal.minus{background:#fde2e2;color:#9b1c1c}.pbal.zero{background:#eee;color:#555}
+@media(max-width:360px){.pcards{grid-template-columns:1fr}}
 .addbtn{font-family:inherit;font-weight:800;font-size:16px;border:0;border-radius:14px;padding:14px;background:linear-gradient(90deg,#7B2FBE,#C2185B);color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(194,24,91,.25);margin-top:4px}
 .addbtn:active{transform:scale(.98)}
 .addbtn.ok{background:#2b8a5a}
@@ -1232,6 +1242,7 @@ form.add2{display:grid;gap:10px}
   </div>
   <p class="saldo" id="saldo">Nessuna spesa ancora pagata.</p>
   <p class="sync off" id="bSync">📱 Solo su questo telefono</p>
+  <div class="pcards" id="pCards"></div>
   <div class="box addcard">
     <h3>💶 Nuova spesa</h3>
     <form class="add2" id="addForm" autocomplete="off">
@@ -3740,6 +3751,23 @@ function renderBudget(){
   if(paid === 0) s.textContent = 'Nessuna spesa ancora pagata.';
   else if(Math.abs(diff) < 0.005) s.innerHTML = 'Siete pari: ognuno ha pagato <b>'+fmtE(paid/2)+'</b>.';
   else s.innerHTML = (diff>0?'Iaia deve a Lollo ':'Lollo deve a Iaia ')+'<b>'+fmtE(Math.abs(diff))+'</b> <span class="bsub">(sulle spese già pagate)</span>';
+  /* bilancio di ciascuno */
+  var allPaid = paid, tot2 = tot;
+  $b('pCards').innerHTML = PEOPLE.map(function(who){
+    var mine = list.filter(function(x){ return x.payer===who; });
+    var hp = bSum(mine.filter(function(x){ return x.paid; }));
+    var dp = bSum(mine.filter(function(x){ return !x.paid; }));
+    var bal = hp - allPaid/2, cls = Math.abs(bal)<0.005 ? 'zero' : (bal>0?'plus':'minus');
+    var other = PNAME[who==='Lorenzo'?'Iaia':'Lorenzo'];
+    var bt = cls==='zero' ? 'In pari' : (bal>0 ? '+'+fmtE(bal)+' · deve ricevere' : '−'+fmtE(-bal)+' · deve dare a '+other);
+    var k = who==='Lorenzo'?'l':'i';
+    return '<div class="pcard '+k+'"><h4><i class="av '+k+'">'+(k==='l'?'L':'I')+'</i>'+esc(PNAME[who])+'</h4>'+
+      '<div class="prow"><span>Ha pagato</span><b>'+fmtE(hp)+'</b></div>'+
+      '<div class="prow"><span>Deve ancora pagare</span><b>'+fmtE(dp)+'</b></div>'+
+      '<div class="prow"><span>Sua quota (metà)</span><b>'+fmtE(tot2/2)+'</b></div>'+
+      '<div class="prow"><span>Spese a suo nome</span><b>'+mine.length+'</b></div>'+
+      '<div class="pbal '+cls+'">'+bt+'</div></div>';
+  }).join('');
   $b('sList').innerHTML = list.map(function(x){
     return '<tr data-id="'+esc(x.id)+'"><td>'+esc(x.desc)+'<br><span class="bsub">'+(CATICO[x.cat]||'')+' '+esc(x.cat)+'</span></td><td><span class="whochip"><i class="av '+(x.payer==='Lorenzo'?'l':'i')+'">'+(x.payer==='Lorenzo'?'L':'I')+'</i>'+esc(PNAME[x.payer]||x.payer)+'</span></td>'+
       '<td><button class="pill'+(x.paid?' paid':'')+'" data-act="toggle">'+(x.paid?'Pagato':'Da pagare')+'</button></td>'+
