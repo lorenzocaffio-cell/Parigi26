@@ -977,7 +977,7 @@ header .sub{font-family:var(--mono);font-size:11px;letter-spacing:.04em;opacity:
 .roadlbl::before{display:none}
 .roadlbl.river{color:#4f88c0;font-style:italic;font-size:13px}
 #map.vec{background:#f4efe6}
-#vecNote{display:none;position:absolute;top:10px;left:56px;right:12px;z-index:550;background:rgba(28,35,48,.92);color:#fff;font-size:12px;line-height:1.4;padding:8px 12px;border-radius:10px}
+#vecNote{display:none;position:absolute;top:64px;left:56px;right:12px;z-index:550;background:rgba(28,35,48,.92);color:#fff;font-size:12px;line-height:1.4;padding:8px 12px;border-radius:10px}
 #vecNote.show{display:block}
 /* ── PARIGI: aggiunte ─────────────────────────── */
 .doc .tag.fun{background:#e3ecf8;color:#1565c0}
@@ -1022,6 +1022,31 @@ form.add input,form.add select{font-family:inherit;font-size:16px;color:var(--in
 .del.arm{border-color:#c0392b;color:#c0392b;font-weight:700}
 .bsub{color:var(--ink-soft);font-size:12px;font-weight:400}
 .bempty{color:var(--ink-soft);font-size:14px;margin:10px 0 0}
+
+/* mappa v2 */
+.pw{position:relative;width:100%;height:100%}
+.pw .pin{position:absolute;left:0;top:0}
+.pw.mini{display:flex;align-items:center;justify-content:center}
+.dotpin{width:22px;height:22px;border-radius:50%;background:#fff;border:2.5px solid;display:flex;align-items:center;justify-content:center;font-size:12px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.pnum{position:absolute;top:-7px;right:-9px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#1C2330;color:#fff;font:700 11px/18px system-ui,sans-serif;text-align:center;border:1.5px solid #fff;z-index:2}
+.plbl{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:2px;white-space:nowrap;font:600 11px/1.2 system-ui,sans-serif;color:#1C2330;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;pointer-events:none;max-width:160px;overflow:hidden;text-overflow:ellipsis}
+.z-hi .plbl{display:block}
+.z-lo .pw .pin{transform:rotate(-45deg) scale(.78);transform-origin:50% 100%}
+.z-lo .pw.mini .dotpin{transform:scale(.62)}
+.z-lo .pnum{top:0;right:-5px;transform:scale(.85)}
+.isel .plbl{display:block}
+.legend.closed,.finfo.closed{padding:0;background:none;box-shadow:none;max-height:none;overflow:visible}
+.legend.closed .legbody,.finfo.closed .legbody{display:none}
+.legbtn{display:block;border:0;border-radius:20px;padding:7px 12px;font:600 12px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);background:#fff;color:#1C2330;margin-bottom:6px}
+.finfo .legbtn{background:#1C2330;color:#fff;margin-left:auto}
+.finfo:not(.closed) .legbtn,.legend:not(.closed) .legbtn{box-shadow:none;background:#F1EBF8;color:#5B2A86}
+.legkey{font-size:11.5px;color:#555;margin:0 0 8px;line-height:1.9}
+.legkey .k1{width:12px;height:12px;border-radius:50% 50% 50% 3px;transform:rotate(-45deg);background:#7B2FBE;display:inline-block}
+.legkey .k2{width:10px;height:10px;border-radius:50%;border:2px solid #7B2FBE;background:#fff;display:inline-block;margin:0 1px 0 2px}
+.dayfilter{display:flex;gap:4px;background:rgba(255,255,255,.96);padding:4px;border-radius:22px;box-shadow:0 2px 10px rgba(0,0,0,.22);flex-wrap:wrap;justify-content:flex-end}
+.dayfilter button{border:0;background:none;border-radius:18px;padding:6px 10px;font:600 12px system-ui,sans-serif;color:#1C2330;cursor:pointer;white-space:nowrap}
+.dayfilter button.on{background:#6B2FA8;color:#fff}
+@media (max-width:768px){ .dayfilter{max-width:calc(100vw - 80px)} .dayfilter button{padding:6px 8px;font-size:11.5px} }
 </style>
 </head>
 <body>
@@ -1154,7 +1179,7 @@ form.add input,form.add select{font-family:inherit;font-size:16px;color:var(--in
   </div>
   <div class="box" style="margin-top:13px">
     <h3>Senza prenotazione</h3>
-    <p class="note" style="color:var(--ink)">Petit Palais (gratis), Amonē, Cédric Grolet, Au P'tit Grec, Le Petit Vendôme, La Crêperie Française, Bouillon Pigalle e Bouillon Chartier (si fa la fila), Caveau de la Huchette (si paga all'ingresso), le boulangerie, Aux Merveilleux de Fred, Notre-Dame, Arco di Trionfo, Galeries Lafayette e mercatino delle Tuileries.</p>
+    <p class="note" style="color:var(--ink)">Petit Palais (gratis), Panthéon (gratis alla cassa con la carta d'identità), Amonē, Cédric Grolet, Au P'tit Grec, Le Petit Vendôme, La Crêperie Française, Bouillon Pigalle e Bouillon Chartier (si fa la fila), Caveau de la Huchette (si paga all'ingresso), le boulangerie, Aux Merveilleux de Fred, Notre-Dame, Arco di Trionfo, Galeries Lafayette e mercatino delle Tuileries.</p>
   </div></section>
 </div></main>
 
@@ -1209,17 +1234,17 @@ form.add input,form.add select{font-family:inherit;font-size:16px;color:var(--in
       <div class="tablewrap"><table>
         <thead><tr><th>Posto</th><th>Quando</th></tr></thead>
         <tbody>
-          <tr class="pinrow" onclick="openPin('amone')"><td>Amonē ★</td><td>Dom 14:15 · pranzo al volo</td></tr>
-          <tr class="pinrow" onclick="openPin('grolet')"><td>Cédric Grolet Opéra ★</td><td>Dom 16:50 · merenda</td></tr>
+          <tr class="pinrow" onclick="openPin('amone')"><td>Amonē ★</td><td>Dom 13:45 · pranzo al volo</td></tr>
+          <tr class="pinrow" onclick="openPin('grolet')"><td>Cédric Grolet Opéra ★</td><td>Dom 16:05 · merenda</td></tr>
           <tr class="pinrow" onclick="openPin('bouillon_pigalle')"><td>Bouillon Pigalle ★</td><td>Dom 21:00 · cena</td></tr>
           <tr class="pinrow" onclick="openPin('tuileries')"><td>Mercatino Tuileries</td><td>Dom 22:20 · dolce</td></tr>
-          <tr class="pinrow" onclick="openPin('sentier')"><td>Boulangerie du Sentier / Au Petit Versailles</td><td>Lun 9:45 · colazione</td></tr>
-          <tr class="pinrow" onclick="openPin('atelier')"><td>L'Atelier Entrecôte ★</td><td>Lun 13:30 · pranzo</td></tr>
+          <tr class="pinrow" onclick="openPin('alexine')"><td>Boulangerie Alexine ★</td><td>Lun 11:00 · colazione</td></tr>
+          <tr class="pinrow" onclick="openPin('atelier')"><td>L'Atelier Entrecôte ★</td><td>Lun 20:15 · cena (Bastille)</td></tr>
           <tr class="pinrow" onclick="openPin('ptit_grec')"><td>Au P'tit Grec</td><td>Lun 17:35 · crêpe</td></tr>
-          <tr class="pinrow" onclick="openPin('chartier')"><td>Bouillon Chartier</td><td>Lun 20:00 · cena</td></tr>
-          <tr class="pinrow" onclick="openPin('mamiche')"><td>Mamiche / Du Pain et des Idées</td><td>Mar 9:35 · colazione</td></tr>
+          <tr class="pinrow" onclick="openPin('chartier')"><td>Bouillon Chartier</td><td>Lun 14:30 · pranzo</td></tr>
+          <tr class="pinrow" onclick="openPin('mamiche')"><td>Mamiche</td><td>Mar 9:35 · colazione</td></tr>
           <tr class="pinrow" onclick="openPin('fred')"><td>Aux Merveilleux de Fred ★</td><td>Mar 10:20 · pangocciolo</td></tr>
-          <tr class="pinrow" onclick="openPin('petit_vendome')"><td>Le Petit Vendôme / La Crêperie Française</td><td>Mar 12:00 · pranzo</td></tr>
+          <tr class="pinrow" onclick="openPin('petit_vendome')"><td>Le Petit Vendôme</td><td>Mar 11:55 · sandwich da asporto</td></tr>
         </tbody>
       </table></div>
       <p class="note" style="margin-top:8px">Tocca una riga per vederla sulla mappa.</p>
@@ -1235,7 +1260,7 @@ form.add input,form.add select{font-family:inherit;font-size:16px;color:var(--in
         <li><b>Escargot pistache-chocolat</b>: Du Pain et des Idées</li>
         <li><b>Vin chaud e churros</b>: mercatino delle Tuileries</li>
       </ul>
-      <p class="note" style="margin-top:10px">💡 Snack facoltativi: una viennoiserie in più a colazione per il Louvre, una cioccolata al café accanto a Shakespeare and Company, un sandwich di Mamiche.</p>
+      <p class="note" style="margin-top:10px">💡 Snack facoltativi: un caffè al volo lunedì prima di salire a Montmartre, una cioccolata al café accanto a Shakespeare and Company, un sandwich di Mamiche.</p>
     </div>
   </div>
 </section></div></main>
@@ -1245,7 +1270,7 @@ form.add input,form.add select{font-family:inherit;font-size:16px;color:var(--in
     <table>
       <thead><tr><th>Negozio</th><th>Dove</th><th>Quando nel piano</th></tr></thead>
       <tbody>
-        <tr class="pinrow" onclick="openPin('lafayette')"><td>Galeries Lafayette</td><td>40 Bd Haussmann · albero sotto la cupola e terrazza gratis</td><td>Lun 15:35 (uscite entro le 16:15)</td></tr>
+        <tr class="pinrow" onclick="openPin('lafayette')"><td>Galeries Lafayette</td><td>40 Bd Haussmann · albero sotto la cupola e terrazza gratis</td><td>Lun 15:40 (uscite verso le 16:00)</td></tr>
         <tr class="pinrow" onclick="openPin('shakespeare')"><td>Shakespeare and Company</td><td>37 Rue de la Bûcherie, davanti a Notre-Dame</td><td>Lun 18:20</td></tr>
         <tr><td>Be Nina · vintage market</td><td><a href="https://www.google.com/maps/search/?api=1&query=Be%20Nina%20vintage%2C%20Paris" target="_blank" rel="noopener">Apri in Maps ↗</a></td><td>Lun 19:00 (chiude alle 20)</td></tr>
       </tbody>
@@ -1294,7 +1319,7 @@ form.add input,form.add select{font-family:inherit;font-size:16px;color:var(--in
         <li><b>Navetta Aérobus A01</b>: aeroporto ↔ Porte Maillot (22-24 Bd Pershing, 17°).</li>
         <li>Parte ogni 15–30 minuti; il viaggio dura circa 1h15–1h30.</li>
         <li>Online da 17,90 € a tratta, 29,90 € andata e ritorno. Si compra anche su FlixBus.</li>
-        <li>Ritorno: la corsa delle <b>13:30</b> vi lascia a Beauvais verso le 15:00, 2 ore prima del volo. Mai dopo le 13:30.</li>
+        <li>Ritorno: la corsa delle <b>13:00</b> vi lascia a Beauvais verso le 14:15–14:30. Quella delle 14:15 è troppo stretta per il volo delle 17:05.</li>
         <li>Da Porte Maillot all'hotel: RER E da Neuilly–Porte Maillot a Magenta, circa 15 minuti.</li>
       </ul>
     </div>
@@ -1306,9 +1331,9 @@ form.add input,form.add select{font-family:inherit;font-size:16px;color:var(--in
     <div class="box">
       <h3>Nel piano</h3>
       <ul>
-        <li><b>Musei gratis sotto i 26 anni (UE)</b>: Louvre, Orsay, Orangerie e Panthéon, con un documento. Il biglietto con orario va prenotato comunque.</li>
+        <li><b>Musei gratis sotto i 26 anni (UE)</b>: Louvre, Orsay, Orangerie, Petit Palais e Panthéon, con un documento. Al Panthéon non si prenota: biglietto gratuito alla cassa.</li>
         <li><b>Louvre</b>: con il biglietto a orario di solito non si entra prima dell'orario prenotato.</li>
-        <li><b>Due punti stretti</b>: domenica entrate al Petit Palais entro le 17:30; lunedì uscite dalle Galeries Lafayette entro le 16:15 per il Panthéon.</li>
+        <li><b>Due punti stretti</b>: domenica Amonē da asporto per essere all'Orsay alle 14:30; lunedì uscite dalle Galeries Lafayette verso le 16:00 per il Panthéon.</li>
         <li><b>Grolet</b> chiude alle 18 e i pezzi famosi finiscono: non arrivate dopo le 17.</li>
         <li><b>Torre Eiffel</b>: da vicino domenica sera; di giorno da lontano dalla terrazza delle Galeries e dalla Passerelle Senghor.</li>
       </ul>
@@ -1332,16 +1357,18 @@ form.add input,form.add select{font-family:inherit;font-size:16px;color:var(--in
       <thead><tr><th>Tema</th><th>Cosa ho deciso e perché</th></tr></thead>
       <tbody>
         <tr><td>Grolet domenica</td><td>Il negozio di Avenue de l'Opéra è chiuso lunedì e martedì: resta solo domenica, come merenda.</td></tr>
-        <tr><td>Louvre e Orangerie lunedì</td><td>Il Louvre è chiuso il martedì, l'Orangerie anche.</td></tr>
-        <tr><td>Orsay martedì</td><td>L'Orsay è chiuso il lunedì.</td></tr>
-        <tr><td>Petit Palais domenica</td><td>È chiuso il lunedì e martedì con l'uscita alle 9:30 non ci stava. Domenica è di fronte al Grand Palais, quindi va prima del pattinaggio.</td></tr>
-        <tr><td>Pangocciolo martedì</td><td>Non lo stesso giorno di Grolet. Il negozio del Marais è chiuso il lunedì, quindi martedì mattina, prima dell'Orsay.</td></tr>
-        <tr><td>Amonē domenica</td><td>Il lunedì fa solo pranzo e il martedì è chiuso; è a due passi dal Sacré-Cœur.</td></tr>
+        <tr><td>Montmartre lunedì mattina</td><td>Domenica pomeriggio serve per Orsay e Louvre. Amonē resta domenica a pranzo (lunedì fa solo pranzo, martedì è chiuso).</td></tr>
+        <tr><td>Montmartre dall'alto</td><td>Sacré-Cœur alle 10 con poca gente, poi tutto in discesa per Rue Lepic con la colazione da Alexine, e metro 12 diretta da Pigalle all'Orangerie.</td></tr>
+        <tr><td>Orsay e Louvre domenica</td><td>Lunedì l'Orsay è chiuso e martedì i biglietti partono dalle 12, troppo tardi per la navetta. Domenica Orsay alle 14:30 e Louvre alle 16:30: sono uno di fronte all'altro.</td></tr>
+        <tr><td>Petit Palais martedì</td><td>È chiuso il lunedì e domenica pomeriggio è pieno. Martedì mattina, senza l'Orsay, c'è tempo.</td></tr>
+        <tr><td>Pangocciolo martedì</td><td>Non lo stesso giorno di Grolet. Il negozio del Marais è chiuso il lunedì, quindi martedì mattina, prima del Petit Palais.</td></tr>
+        <tr><td>Amonē domenica</td><td>Il lunedì fa solo pranzo e il martedì è chiuso: resta il pranzo di domenica prima del Louvre.</td></tr>
         <tr><td>Mamiche martedì</td><td>È chiuso domenica e lunedì.</td></tr>
         <tr><td>Panthéon lunedì</td><td>Ultimo ingresso alle 17:15: per questo il pomeriggio di lunedì è a tempo.</td></tr>
-        <tr><td>Entrecôte alle 13:30</td><td>Alle 14:00 era troppo tardi: il mercatino è passato a domenica sera e il Louvre finisce alle 12:15.</td></tr>
-        <tr><td>Crêpe</td><td>Au P'tit Grec è a 5 minuti dal Panthéon: spuntino lunedì. Martedì, se volete ancora crêpe, c'è La Crêperie Française in Rue de Ponthieu.</td></tr>
-        <tr><td>Navetta di ritorno</td><td>Volo alle 17:05, in aeroporto 1h30 prima: con la corsa delle 13:30 arrivate verso le 15:00, con margine per il traffico prima di Natale.</td></tr>
+        <tr><td>Opéra alle 13:00, Chartier a pranzo, Atelier a cena</td><td>All'Opéra lunedì restava solo l'ingresso delle 13:00. L'Atelier il lunedì a pranzo chiude alle 14:30, quindi a pranzo c'è il Chartier (servizio continuato) e l'Atelier passa a cena.</td></tr>
+        <tr><td>Torre Eiffel di giorno martedì</td><td>Dal Petit Palais la metro 9 va dritta al Trocadéro e da lì torna diretta a Bonne Nouvelle, vicino all'hotel.</td></tr>
+        <tr><td>Crêpe</td><td>Au P'tit Grec è a 5 minuti dal Panthéon: spuntino lunedì. La Crêperie Française in Rue de Ponthieu resta di riserva: martedì con la navetta delle 13:00 non c'è tempo.</td></tr>
+        <tr><td>Navetta di ritorno</td><td>Volo alle 17:05, in aeroporto 1h30 prima: con la corsa delle 13:00 arrivate verso le 14:15–14:30, con margine per il traffico prima di Natale.</td></tr>
       </tbody>
     </table>
   </div>
@@ -1349,7 +1376,7 @@ form.add input,form.add select{font-family:inherit;font-size:16px;color:var(--in
   <div class="dayhead"><div class="date">NON INSERITI</div><h2>Fuori dal piano</h2></div>
   <div class="box">
     <ul>
-      <li><b>Torre Eiffel di giorno da vicino</b> (Champ de Mars e Trocadéro): provata lunedì mattina e martedì, ma toglieva tempo a Louvre, Orsay o pranzo. La vedete da vicino domenica sera.</li>
+      <li><b>Torre Eiffel di giorno sotto la torre</b> (Champ de Mars): martedì c'è tempo solo per il Trocadéro, che dà comunque la vista migliore.</li>
       <li><b>Interni di Notre-Dame e dell'Arco di Trionfo</b>: solo esterni, come avete deciso.</li>
       <li><b>Altri dolci</b>: Aux Merveilleux de Fred in Rue Lepic (Montmartre) resta un'idea facoltativa, ma domenica c'è già Grolet.</li>
     </ul>
@@ -1357,11 +1384,11 @@ form.add input,form.add select{font-family:inherit;font-size:16px;color:var(--in
 </section></div></main>
 <script>
 /* ── 0. CACHE MAPPE OFFLINE (IndexedDB) ────────────────── */
-var TILE_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}';
+var TILE_URL = 'https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png';
 var idb = null, idbReady = (function(){
   return new Promise(function(res){
     try{
-      var rq = indexedDB.open('parigiTiles', 1);
+      var rq = indexedDB.open('parigiTiles2', 1);
       rq.onupgradeneeded = function(){ rq.result.createObjectStore('tiles'); };
       rq.onsuccess = function(){ idb = rq.result; res(true); };
       rq.onerror = function(){ res(false); };
@@ -1431,7 +1458,7 @@ var CachedTiles = L.TileLayer.extend({
     return img;
   }
 });
-var baseTile = new CachedTiles(TILE_URL, {maxZoom:19, attribution:'Tiles &copy; Esri · offline in cache'});
+var baseTile = new CachedTiles(TILE_URL, {maxZoom:19, attribution:'&copy; OpenStreetMap &copy; CARTO · offline in cache'});
 baseTile.addTo(map);
 /* sfondo semplificato se i riquadri della mappa non arrivano (es. anteprima in Claude) */
 var vecBase = L.layerGroup(), vecOn = false, tileErr = 0, tileOk = 0;
@@ -1659,24 +1686,24 @@ var busData = [
 function buildTransport(lines){
   lines.forEach(function(line){
     var pts = line.stops.map(function(s){ return [s[0],s[1]]; });
-    L.polyline(pts,{color:line.color,weight:4,opacity:.85,dashArray:line.dash||null})
+    L.polyline(pts,{color:line.color,weight:3.5,opacity:.8,dashArray:line.dash||null})
       .bindTooltip(line.id,{sticky:true}).addTo(transLayers[line.layer]);
     line.stops.forEach(function(s){
-      L.circleMarker([s[0],s[1]],{radius:4.5,color:'#fff',weight:2,fillColor:line.color,fillOpacity:1})
+      L.circleMarker([s[0],s[1]],{radius:3.5,color:'#fff',weight:1.5,fillColor:line.color,fillOpacity:1})
        .bindTooltip(s[2]+' · '+line.id).addTo(transLayers[line.layer]);
     });
   });
 }
 buildTransport(metroData); buildTransport(rerData); buildTransport(trainData); buildTransport(busData);
-transLayers.metro.addTo(map); transLayers.rer.addTo(map);
+
 
 /* ── 7. DATI ATTRAZIONI ────────────────────────────────── */
 var G = 'https://www.google.com/maps/search/?api=1&query=';
 var attractions = [
 /* --- logistica --- */
-{id:'hotel', cat:'hotel', name:'Hotel Exe Panorama', lat:48.8771, lng:2.3497, emoji:'🔑',
+{id:'hotel', cat:'hotel', name:'Hotel Exe Panorama', lat:48.87618, lng:2.34997, emoji:'🔑',
  addr:'9 Rue des Messageries, 75010 Paris',
- desc:'Il vostro hotel, tra la Gare du Nord e i Grands Boulevards. Avete chiesto il check-in anticipato alle 13:00; martedì le valigie restano in reception fino alle 12:45.',
+ desc:'Il vostro hotel, tra la Gare du Nord e i Grands Boulevards. Avete chiesto il check-in anticipato alle 13:00; martedì le valigie restano in reception fino alle 12:15.',
  hours:'Check-in anticipato 13:00 (da confermare)', price:'—', visitTime:'2 notti', zone:'10° arrondissement',
  when:'Base · 2 notti', transport:[{line:'Metro 7',name:'Poissonnière'},{line:'RER E',name:'Magenta'},{line:'Metro 4',name:'Gare de l\'Est'}],
  more:['La metro 7 (Poissonnière) è a due passi: diretta per Opéra, Palais Royal e Châtelet.','La RER E da Magenta porta in 15 minuti a Porte Maillot, dove parte la navetta per Beauvais.','Chiedete conferma via email del check-in alle 13:00 e del deposito valigie di martedì.']},
@@ -1686,88 +1713,94 @@ var attractions = [
  hours:'Voli: dom 11:05 arrivo · mar 17:05 partenza', price:'Navetta 17,90 € a tratta · 29,90 € A/R online', visitTime:'—', zone:'Beauvais (Oise)',
  when:'Dom 11:05 · Mar 17:05', transport:[{line:'Aérobus A01 · Beauvais',name:'Aeroporto di Beauvais'}],
  wikiIt:'Aeroporto di Beauvais-Tillé',
- more:['È a circa 85 km da Parigi: non c\'è treno diretto, la navetta è il modo più semplice.','Al ritorno prendete la corsa delle 13:30 da Porte Maillot: arrivate verso le 15:00, 2 ore prima del volo.','Il terminal è piccolo, ma i controlli possono avere coda nei giorni prima di Natale.']},
-{id:'porte_maillot', cat:'aeroporto', name:'Navetta Aérobus · Porte Maillot', lat:48.8791, lng:2.2829, emoji:'🚌',
+ more:['È a circa 85 km da Parigi: non c\'è treno diretto, la navetta è il modo più semplice.','Al ritorno prendete la corsa delle 13:00 da Porte Maillot: arrivate verso le 14:15–14:30, con margine per il traffico.','Il terminal è piccolo, ma i controlli possono avere coda nei giorni prima di Natale.']},
+{id:'porte_maillot', cat:'aeroporto', name:'Navetta Aérobus · Porte Maillot', lat:48.87988, lng:2.28233, emoji:'🚌',
  addr:'22-24 Boulevard Pershing, 75017 Paris',
- desc:'Il capolinea parigino della navetta per Beauvais. Domenica arrivate qui verso le 12:45; martedì partite alle 13:30.',
+ desc:'Il capolinea parigino della navetta per Beauvais. Domenica arrivate qui verso le 12:45; martedì partite alle 13:00.',
  hours:'Corse ogni 15–30 minuti, 3:00–20:00', price:'17,90 € a tratta · 29,90 € A/R online', visitTime:'—', zone:'17° arrondissement',
- when:'Dom 12:50 · Mar 13:30', transport:[{line:'RER E',name:'Neuilly–Porte Maillot'}],
+ when:'Dom 12:50 · Mar 13:00', transport:[{line:'RER E',name:'Neuilly–Porte Maillot'}],
  more:['La fermata è sul Boulevard Pershing, accanto al Palais des Congrès.','Dalla RER E (Neuilly–Porte Maillot) sono pochi minuti a piedi.','Biglietto online o su FlixBus: mostrate il QR sul telefono.']},
 /* --- domenica · Montmartre --- */
-{id:'amone', cat:'cibo', name:'Amonē', lat:48.8849, lng:2.3413, emoji:'🥪',
+{id:'amone', cat:'cibo', name:'Amonē', lat:48.88468, lng:2.34165, emoji:'🥪',
  addr:'13 Rue Chappe, 75018 Paris',
- desc:'Il pranzo al volo di domenica, proprio sotto il Sacré-Cœur: il cordon bleu è il motivo per cui ci andate.',
+ desc:'Il pranzo al volo di domenica, proprio sotto il Sacré-Cœur: il cordon bleu è il motivo per cui ci andate. Da asporto: subito dopo, metro verso l\'Orsay.',
  hours:'Il lunedì solo pranzo · martedì chiuso', price:'Pranzo veloce', visitTime:'30 min', zone:'Montmartre',
- when:'Dom 14:15 ★', transport:[{line:'Metro 2',name:'Anvers'},{line:'Funicolare di Montmartre',name:'Funicolare · stazione bassa'}],
- more:['È sulla salita a sinistra della funicolare: da Anvers sono 5 minuti.','Dopo pranzo siete già ai piedi della scalinata del Sacré-Cœur.']},
+ when:'Dom 13:45 ★', transport:[{line:'Metro 2',name:'Anvers'},{line:'Funicolare di Montmartre',name:'Funicolare · stazione bassa'}],
+ more:['È sulla salita a sinistra della funicolare: da Anvers sono 5 minuti.','Il Sacré-Cœur lo vedete lunedì mattina con calma.']},
 {id:'sacre_coeur', cat:'chiese', name:'Basilica del Sacré-Cœur', lat:48.8867, lng:2.3431, emoji:'⛪',
  addr:'35 Rue du Chevalier de la Barre, 75018 Paris',
  desc:'La basilica bianca in cima a Montmartre. Il panorama su Parigi dalla scalinata è il motivo principale per salire.',
  hours:'Basilica 6:30–22:30', price:'Gratis (cupola a pagamento)', visitTime:'25 min', zone:'Montmartre',
- when:'Dom 14:50 ★', transport:[{line:'Metro 2',name:'Anvers'},{line:'Funicolare di Montmartre',name:'Funicolare · stazione alta'},{line:'Metro 12',name:'Abbesses'}],
+ when:'Lun 10:00 ★', transport:[{line:'Metro 2',name:'Anvers'},{line:'Funicolare di Montmartre',name:'Funicolare · stazione alta'},{line:'Metro 12',name:'Abbesses'}],
  wikiIt:'Basilica del Sacro Cuore (Parigi)', wikiEn:'Sacré-Cœur, Paris',
  more:['La pietra bianca resta chiara perché con la pioggia rilascia calcite: si "lava" da sola.','La funicolare costa un biglietto Métro: comoda se non volete fare i 222 gradini.','Sulla scalinata occhio a chi vi lega un braccialetto al polso e poi chiede soldi: tirate dritto.']},
-{id:'tertre', cat:'viste', name:'Place du Tertre', lat:48.8865, lng:2.3408, emoji:'🎨',
+{id:'tertre', cat:'viste', name:'Place du Tertre', lat:48.88636, lng:2.3409, emoji:'🎨',
  addr:'Place du Tertre, 75018 Paris',
  desc:'La piazza dei pittori di Montmartre, a 3 minuti dal Sacré-Cœur.',
  hours:'Sempre accessibile', price:'Gratis', visitTime:'15 min', zone:'Montmartre',
- when:'Dom 15:15', transport:[{line:'Metro 12',name:'Abbesses'},{line:'Funicolare di Montmartre',name:'Funicolare · stazione alta'}],
+ when:'Lun 10:25', transport:[{line:'Metro 12',name:'Abbesses'},{line:'Funicolare di Montmartre',name:'Funicolare · stazione alta'}],
  wikiIt:'Place du Tertre',
  more:['I ritrattisti chiedono il prezzo prima: se non vi interessa, un "non merci" basta.','A dicembre la piazza ha luci e piccoli banchi natalizi.']},
-{id:'maison_rose', cat:'viste', name:'La Maison Rose · Rue de l\'Abreuvoir', lat:48.8873, lng:2.3397, emoji:'🌸',
+{id:'maison_rose', cat:'viste', name:'La Maison Rose · Rue de l\'Abreuvoir', lat:48.88798, lng:2.33964, emoji:'🌸',
  addr:'2 Rue de l\'Abreuvoir, 75018 Paris',
  desc:'La casetta rosa all\'angolo con Rue de l\'Abreuvoir: le foto classiche di Montmartre.',
  hours:'Esterno sempre visibile', price:'Gratis', visitTime:'10 min', zone:'Montmartre',
- when:'Dom 15:30', transport:[{line:'Metro 12',name:'Abbesses'}],
+ when:'Lun 10:40', transport:[{line:'Metro 12',name:'Abbesses'}],
  wikiEn:'La Maison Rose',
  more:['Rue de l\'Abreuvoir è spesso considerata una delle vie più fotogeniche di Parigi.','Per la foto migliore mettetevi più in basso, all\'incrocio con Rue des Saules.']},
-{id:'galette', cat:'viste', name:'Moulin de la Galette', lat:48.8870, lng:2.3366, emoji:'🌬️',
+{id:'galette', cat:'viste', name:'Moulin de la Galette', lat:48.8874, lng:2.33713, emoji:'🌬️',
  addr:'83 Rue Lepic, 75018 Paris',
  desc:'Uno degli ultimi mulini a vento di Montmartre, in cima a Rue Lepic.',
  hours:'Esterno sempre visibile', price:'Gratis', visitTime:'5 min', zone:'Montmartre',
- when:'Dom 15:45', transport:[{line:'Metro 12',name:'Abbesses'},{line:'Metro 2',name:'Blanche'}],
+ when:'Lun 10:50', transport:[{line:'Metro 12',name:'Abbesses'},{line:'Metro 2',name:'Blanche'}],
  wikiIt:'Moulin de la Galette',
- more:['Lo ha dipinto Renoir nel "Bal au moulin de la Galette", che vedrete all\'Orsay martedì.']},
-{id:'jetaime', cat:'viste', name:'Le Mur des Je t\'aime', lat:48.8848, lng:2.3385, emoji:'❤️',
+ more:['Lo ha dipinto Renoir nel "Bal au moulin de la Galette", che vedete all\'Orsay domenica.']},
+{id:'alexine', cat:'cibo', name:'Boulangerie Alexine', lat:48.88606, lng:2.33466, emoji:'🥐',
+ addr:'40 Rue Lepic, 75018 Paris',
+ desc:'Boulangerie storica di Montmartre, premiata per la baguette. Colazione di lunedì scendendo dal Sacré-Cœur.',
+ hours:'Lun–sab 6:45–20:15 · domenica chiuso', price:'Colazione', visitTime:'20 min', zone:'Montmartre',
+ when:'Lun 11:00 ★', transport:[{line:'Metro 2',name:'Blanche'},{line:'Metro 12',name:'Abbesses'}],
+ more:['È da asporto. Per sedervi c\'è Boris Lumé al 28 di Rue Lepic, pâtisserie franco-giapponese con sala da tè.']},
+{id:'jetaime', cat:'viste', name:'Le Mur des Je t\'aime', lat:48.88486, lng:2.33856, emoji:'❤️',
  addr:'Square Jehan-Rictus, Place des Abbesses, 75018 Paris',
- desc:'Il muro di piastrelle blu con "ti amo" scritto in centinaia di lingue.',
+ desc:'Il muro di piastrelle blu con "ti amo" scritto in centinaia di lingue. ⚠️ Da marzo 2026 è transennato per sicurezza (il sito del Comune lo dà inaccessibile): probabilmente si vede solo da dietro le barriere.',
  hours:'Giardino aperto di giorno, chiude al tramonto', price:'Gratis', visitTime:'10 min', zone:'Montmartre',
- when:'Dom 16:00', transport:[{line:'Metro 12',name:'Abbesses'}],
+ when:'Lun 11:20', transport:[{line:'Metro 12',name:'Abbesses'}],
  wikiIt:'Le mur des je t\'aime',
  more:['Cercate la frase in italiano: c\'è.','Le macchie rosse sono i pezzi di un cuore spezzato.','La stazione Abbesses lì davanti ha l\'ingresso Art Nouveau originale.']},
-{id:'moulin_rouge', cat:'monumenti', name:'Moulin Rouge · Rue Lepic', lat:48.8841, lng:2.3322, emoji:'💃',
+{id:'moulin_rouge', cat:'monumenti', name:'Moulin Rouge · Rue Lepic', lat:48.88412, lng:2.33225, emoji:'💃',
  addr:'82 Boulevard de Clichy, 75018 Paris',
  desc:'Scendendo per Rue Lepic passate davanti al Café des 2 Moulins (il bar di Amélie) e arrivate al mulino rosso per la foto.',
  hours:'Esterno sempre visibile', price:'Gratis da fuori', visitTime:'15 min', zone:'Pigalle',
- when:'Dom 16:15', transport:[{line:'Metro 2',name:'Blanche'},{line:'Metro 12',name:'Pigalle'}],
+ when:'Lun 11:30', transport:[{line:'Metro 2',name:'Blanche'},{line:'Metro 12',name:'Pigalle'}],
  wikiIt:'Moulin Rouge',
  more:['Il Café des 2 Moulins è al 15 di Rue Lepic.','Nell\'aprile 2024 le pale sono crollate: sono state rimontate pochi mesi dopo.']},
-{id:'grolet', cat:'cibo', name:'Cédric Grolet Opéra', lat:48.8676, lng:2.3337, emoji:'🍰',
+{id:'grolet', cat:'cibo', name:'Cédric Grolet Opéra', lat:48.86797, lng:2.33324, emoji:'🍰',
  addr:'35 Avenue de l\'Opéra, 75002 Paris',
  desc:'La pasticceria dei frutti finti che sono dolci. Merenda di domenica: chiude alle 18 e i pezzi più famosi finiscono.',
  hours:'Chiude alle 18 · lunedì e martedì chiuso', price:'Pasticceria di lusso', visitTime:'15 min', zone:'Opéra',
- when:'Dom 16:50 ★', transport:[{line:'Metro 7',name:'Pyramides'},{line:'Metro 8',name:'Opéra'}],
+ when:'Dom 16:05 ★', transport:[{line:'Metro 7',name:'Pyramides'},{line:'Metro 8',name:'Opéra'}],
  more:['Non arrivate dopo le 17: i pezzi più famosi finiscono.','In fondo all\'avenue c\'è l\'Opéra Garnier, dove entrate lunedì.']},
 /* --- domenica · Champs-Élysées --- */
 {id:'concorde', cat:'monumenti', name:'Place de la Concorde', lat:48.8656, lng:2.3212, emoji:'🗿',
  addr:'Place de la Concorde, 75008 Paris',
- desc:'La piazza dell\'obelisco, tra Tuileries e Champs-Élysées. Ci passate a piedi domenica pomeriggio e la vedete illuminata la sera.',
+ desc:'La piazza dell\'obelisco, tra Tuileries e Champs-Élysées. La vedete illuminata domenica sera e lunedì ci prendete la metro per l\'Opéra.',
  hours:'Sempre accessibile', price:'Gratis', visitTime:'10 min', zone:'Concorde',
- when:'Dom 17:05 · Dom 22:10', transport:[{line:'Metro 1',name:'Concorde'},{line:'Metro 8',name:'Concorde'},{line:'Metro 12',name:'Concorde'}],
+ when:'Dom 22:10 · Lun 12:45', transport:[{line:'Metro 1',name:'Concorde'},{line:'Metro 8',name:'Concorde'},{line:'Metro 12',name:'Concorde'}],
  wikiIt:'Place de la Concorde',
  more:['L\'obelisco viene da Luxor e ha più di 3000 anni.','Qui durante la Rivoluzione c\'era la ghigliottina: ci morirono Luigi XVI e Maria Antonietta.']},
-{id:'petit_palais', cat:'musei', name:'Petit Palais', lat:48.8660, lng:2.3148, emoji:'🏛',
+{id:'petit_palais', cat:'musei', name:'Petit Palais', lat:48.86605, lng:2.31459, emoji:'🏛',
  addr:'Avenue Winston Churchill, 75008 Paris',
  desc:'Museo di belle arti della città, gratis. Galleria con i soffitti dipinti e giardino interno con il colonnato.',
  hours:'Mar–dom 10–18 · lunedì chiuso', price:'Gratis (collezioni permanenti)', visitTime:'35 min', zone:'Champs-Élysées',
- when:'Dom 17:20 ★', transport:[{line:'Metro 1',name:'Champs-Élysées–Clemenceau'}],
+ when:'Mar 10:40 ★', transport:[{line:'Metro 1',name:'Champs-Élysées–Clemenceau'}],
  wikiIt:'Petit Palais',
- more:['Chiude alle 18: entrate entro le 17:30.','Il giardino interno semicircolare è il punto più fotografato.','Di fronte c\'è il Grand Palais, dove andate a pattinare subito dopo.']},
+ more:['Apre alle 10: martedì ci arrivate verso le 10:40.','Il giardino interno semicircolare è il punto più fotografato.','Di fronte c\'è il Grand Palais, dove avete pattinato domenica.']},
 {id:'grand_palais', cat:'attivita', name:'Grand Palais des Glaces', lat:48.8661, lng:2.3125, emoji:'⛸',
  addr:'Grand Palais, Avenue Winston Churchill, 75008 Paris',
  desc:'La pista di pattinaggio sotto la grande cupola di vetro del Grand Palais. Prenotata la sessione 14–19: pattinate fino alla chiusura.',
  hours:'Sessione 14–19', price:'32 € a testa (online)', visitTime:'1 ora', zone:'Champs-Élysées',
- when:'Dom 17:55', transport:[{line:'Metro 1',name:'Champs-Élysées–Clemenceau'},{line:'Metro 9',name:'Franklin D. Roosevelt'}],
+ when:'Dom 18:05', transport:[{line:'Metro 1',name:'Champs-Élysées–Clemenceau'},{line:'Metro 9',name:'Franklin D. Roosevelt'}],
  wikiIt:'Grand Palais',
  more:['Portate i guanti: servono per pattinare.','La navata in vetro e acciaio è del 1900, restaurata e riaperta nel 2024.']},
 {id:'champs', cat:'viste', name:'Champs-Élysées illuminati', lat:48.8698, lng:2.3078, emoji:'✨',
@@ -1791,84 +1824,84 @@ var attractions = [
  when:'Dom 20:00', transport:[{line:'Metro 6',name:'Bir-Hakeim'},{line:'Metro 6',name:'Passy'}],
  wikiIt:'Ponte di Bir-Hakeim',
  more:['Arrivando in metro 6 la linea è sopraelevata: attraversando la Senna vedete la torre illuminata.','Sotto le arcate centrali c\'è il punto foto con la torre incorniciata.']},
-{id:'eiffel', cat:'viste', name:'Torre Eiffel di sera', lat:48.8584, lng:2.2945, emoji:'🗼',
+{id:'eiffel', cat:'viste', name:'Torre Eiffel di sera', lat:48.85837, lng:2.29448, emoji:'🗼',
  addr:'Champ de Mars, 5 Avenue Anatole France, 75007 Paris',
  desc:'La vedete da vicino domenica sera dalla Senna e dal Trocadéro. Allo scoccare di ogni ora scintilla per 5 minuti.',
  hours:'Scintillio ogni ora dal tramonto', price:'Gratis da fuori', visitTime:'—', zone:'Torre Eiffel',
  when:'Dom 20:00–20:40', transport:[{line:'Metro 6',name:'Bir-Hakeim'},{line:'Metro 6',name:'Trocadéro'}],
  wikiIt:'Torre Eiffel',
  more:['Alle 20:00 scintilla per 5 minuti; la volta successiva è alle 21:00.','Di giorno la vedete da lontano dalla terrazza delle Galeries Lafayette e dalla Passerelle Senghor.']},
-{id:'trocadero', cat:'viste', name:'Trocadéro', lat:48.8616, lng:2.2893, emoji:'📸',
+{id:'trocadero', cat:'viste', name:'Trocadéro', lat:48.86205, lng:2.2884, emoji:'📸',
  addr:'Place du Trocadéro, 75016 Paris',
  desc:'La terrazza del Palais de Chaillot, la vista frontale più famosa sulla Torre Eiffel.',
  hours:'Sempre accessibile', price:'Gratis', visitTime:'15 min', zone:'Trocadéro',
- when:'Dom 20:30', transport:[{line:'Metro 6',name:'Trocadéro'}],
+ when:'Dom 20:30 · Mar 11:15 ★', transport:[{line:'Metro 6',name:'Trocadéro'},{line:'Metro 9',name:'Trocadéro'}],
  wikiIt:'Palais de Chaillot',
- more:['Da qui riprendete la metro 6 verso Étoile e poi la 2 per Pigalle.']},
-{id:'bouillon_pigalle', cat:'cibo', name:'Bouillon Pigalle', lat:48.8822, lng:2.3379, emoji:'🍲',
+ more:['Domenica sera: da qui riprendete la metro 6 verso Étoile e poi la 2 per Pigalle.','Martedì: ci tornate di giorno dopo il Petit Palais, poi il pranzo da asporto sulla metro 9 del ritorno.']},
+{id:'bouillon_pigalle', cat:'cibo', name:'Bouillon Pigalle', lat:48.88262, lng:2.33742, emoji:'🍲',
  addr:'22 Boulevard de Clichy, 75018 Paris',
  desc:'Cucina francese classica a prezzi bassi: uovo mimosa, bourguignon, profiteroles. Non si prenota, si fa la fila.',
  hours:'Tutti i giorni, pranzo e cena fino a tardi', price:'Economico', visitTime:'1 ora', zone:'Pigalle',
  when:'Dom 21:00 ★', transport:[{line:'Metro 2',name:'Pigalle'},{line:'Metro 12',name:'Pigalle'}],
  more:['La fila di solito scorre veloce.','Da provare: uovo mimosa, bœuf bourguignon e profiteroles.']},
-{id:'tuileries', cat:'attivita', name:'Mercatino di Natale delle Tuileries', lat:48.8640, lng:2.3262, emoji:'🎄',
+{id:'tuileries', cat:'attivita', name:'Mercatino di Natale delle Tuileries', lat:48.86385, lng:2.33083, emoji:'🎄',
  addr:'Jardin des Tuileries, Rue de Rivoli, 75001 Paris',
  desc:'Il mercatino di Natale con giostre e banchi nel giardino delle Tuileries. Ci andate dopo cena domenica.',
  hours:'Aperto fino alle 23:45', price:'Ingresso gratis', visitTime:'1 ora', zone:'Tuileries',
  when:'Dom 22:20', transport:[{line:'Metro 1',name:'Tuileries'},{line:'Metro 1',name:'Concorde'}],
  wikiIt:'Giardino delle Tuileries',
- more:['Vin chaud, churros o una crêpe come dolce.','Uscendo verso il Louvre vedete la Piramide illuminata.','Lunedì a mezzogiorno riattraversate il giardino a piedi dal Louvre all\'Orangerie.']},
+ more:['Vin chaud, churros o una crêpe come dolce.','Uscendo verso il Louvre vedete la Piramide illuminata.','L\'Orangerie è nello stesso giardino: lunedì all\'uscita lo vedete di giorno.']},
 /* --- lunedì --- */
-{id:'sentier', cat:'cibo', name:'Boulangerie du Sentier', lat:48.8691, lng:2.3497, emoji:'🥐',
+{id:'sentier', cat:'cibo', name:'Boulangerie du Sentier', lat:48.8679, lng:2.349, emoji:'🥐',
  addr:'47 Rue du Caire, 75002 Paris',
- desc:'Prima opzione per la colazione di lunedì: 12 minuti a piedi dall\'hotel, poi 20 a piedi fino al Louvre passando da Rue Montorgueil e Saint-Eustache.',
+ desc:'Colazione di riserva, a 12 minuti a piedi dall\'hotel: per esempio martedì al posto di Mamiche.',
  hours:'7–19 · sabato chiuso', price:'Colazione', visitTime:'30 min', zone:'Sentier',
- when:'Lun 9:45 · opz. 1', transport:[{line:'Metro 8',name:'Bonne Nouvelle'},{line:'Metro 4',name:'Strasbourg–Saint-Denis'}]},
-{id:'petit_versailles', cat:'cibo', name:'Au Petit Versailles du Marais', lat:48.8555, lng:2.3571, emoji:'🥐',
+ when:'Riserva', transport:[{line:'Metro 8',name:'Bonne Nouvelle'},{line:'Metro 4',name:'Strasbourg–Saint-Denis'}]},
+{id:'petit_versailles', cat:'cibo', name:'Au Petit Versailles du Marais', lat:48.85564, lng:2.35758, emoji:'🥐',
  addr:'27 Rue François Miron, 75004 Paris',
- desc:'Seconda opzione per la colazione di lunedì: boulangerie Belle Époque nel Marais. Metro 4 + 1 fino a Saint-Paul, poi metro 1 fino al Louvre.',
+ desc:'Boulangerie Belle Époque nel Marais, a pochi minuti da Aux Merveilleux de Fred: idea di riserva per martedì mattina.',
  hours:'Dalla mattina presto', price:'Colazione', visitTime:'30 min', zone:'Marais',
- when:'Lun 9:45 · opz. 2', transport:[{line:'Metro 1',name:'Saint-Paul'},{line:'Metro 1',name:'Hôtel de Ville'}],
+ when:'Riserva', transport:[{line:'Metro 1',name:'Saint-Paul'},{line:'Metro 1',name:'Hôtel de Ville'}],
  more:['Guardate soffitto e vetrine: decorazioni originali di inizio Novecento.']},
-{id:'louvre', cat:'musei', name:'Museo del Louvre', lat:48.8611, lng:2.3358, emoji:'🖼',
+{id:'louvre', cat:'musei', name:'Museo del Louvre', lat:48.86101, lng:2.33586, emoji:'🖼',
  addr:'Rue de Rivoli, 75001 Paris',
  desc:'Gioconda, Nike di Samotracia, Venere di Milo e appartamenti di Napoleone III. Foto alla Piramide entrando.',
  hours:'9–18 · martedì chiuso', price:'Gratis under 26 UE con documento (biglietto a orario obbligatorio)', visitTime:'1 h 45', zone:'Louvre',
- when:'Lun 10:30 ★', transport:[{line:'Metro 1',name:'Palais Royal–Musée du Louvre'},{line:'Metro 7',name:'Palais Royal–Musée du Louvre'}],
+ when:'Dom 16:30 ★', transport:[{line:'Metro 1',name:'Palais Royal–Musée du Louvre'},{line:'Metro 7',name:'Palais Royal–Musée du Louvre'}],
  website:'https://www.louvre.fr', wikiIt:'Museo del Louvre',
  more:['Con il biglietto a orario di solito non si entra prima dell\'orario prenotato.','Per la Gioconda seguite i cartelli: sala degli Stati, primo piano dell\'ala Denon.','La Nike di Samotracia è in cima alla scala Daru, sempre nell\'ala Denon.']},
 {id:'orangerie', cat:'musei', name:'Musée de l\'Orangerie', lat:48.8638, lng:2.3227, emoji:'🪷',
  addr:'Jardin des Tuileries, 75001 Paris',
  desc:'Le Ninfee di Monet nelle due sale ovali, pensate dal pittore stesso per essere viste con la luce naturale.',
- hours:'9–18 · martedì chiuso', price:'Gratis under 26 UE con documento', visitTime:'40 min', zone:'Tuileries',
- when:'Lun 12:25 ★', transport:[{line:'Metro 1',name:'Concorde'},{line:'Metro 8',name:'Concorde'}],
+ hours:'9–18 · martedì chiuso', price:'Biglietto Airbnb 26 € (fascia 11:30–15:30)', visitTime:'40 min', zone:'Tuileries',
+ when:'Lun 12:00 ★', transport:[{line:'Metro 1',name:'Concorde'},{line:'Metro 8',name:'Concorde'}],
  wikiIt:'Museo dell\'Orangerie',
  more:['Le otto tele delle Ninfee sono lunghe in tutto quasi 100 metri.','Al piano di sotto c\'è la collezione Walter-Guillaume: Renoir, Cézanne, Picasso, Modigliani.']},
-{id:'atelier', cat:'cibo', name:'L\'Atelier Entrecôte & Volaille', lat:48.8678, lng:2.3445, emoji:'🥩',
- addr:'128 Rue Réaumur, 75002 Paris',
- desc:'Il pranzo di lunedì: entrecôte con la salsa e le frites. Tavolo prenotato alle 13:30.',
- hours:'Prenotato lun 13:30', price:'Menu entrecôte', visitTime:'1 ora', zone:'Sentier',
- when:'Lun 13:30 ★', transport:[{line:'Metro 8',name:'Bonne Nouvelle'},{line:'Metro 4',name:'Réaumur–Sébastopol'}],
- more:['Dopo pranzo andate a piedi sui Grands Boulevards fino all\'Opéra, circa 20 minuti.']},
-{id:'garnier', cat:'monumenti', name:'Opéra Garnier', lat:48.8720, lng:2.3316, emoji:'🎭',
+{id:'atelier', cat:'cibo', name:'L\'Atelier Entrecôte & Volaille', lat:48.85508, lng:2.36834, emoji:'🥩',
+ addr:'21 Boulevard Beaumarchais, 75004 Paris (sede Bastille)',
+ desc:'La cena di lunedì: entrecôte con la salsa e le frites. Tavolo alle 20:15 su TheFork nella sede di Bastille (quella di Rue Réaumur era piena).',
+ hours:'11:30–14:30 e 18:30–22:30 · prenotato lun 20:15', price:'Menu unico circa 27,50 €', visitTime:'1 ora', zone:'Bastille',
+ when:'Lun 20:15 ★', transport:[{line:'Metro 1',name:'Saint-Paul'}],
+ more:['Si prende il menu unico: insalata, entrecôte (o pollo) con la salsa e le frites, servite in due giri.','Metro più vicina: Bastille (linee 1, 5, 8). La metro 5 porta diretta a Gare de l\'Est, vicino all\'hotel.','Dopo cena tornate in hotel a cambiarvi: alle 22:45 metro per il Caveau.']},
+{id:'garnier', cat:'monumenti', name:'Opéra Garnier', lat:48.87197, lng:2.3316, emoji:'🎭',
  addr:'Place de l\'Opéra, 75009 Paris',
  desc:'Grande Scalone, Grand Foyer dorato e, se è aperta, la sala con il soffitto di Chagall.',
  hours:'Visite 10–17 · ultimo ingresso verso le 16', price:'Visita libera a pagamento (ridotto per i giovani)', visitTime:'45 min', zone:'Opéra',
- when:'Lun 14:50', transport:[{line:'Metro 8',name:'Opéra'},{line:'Metro 7',name:'Opéra'},{line:'RER A',name:'Auber'}],
+ when:'Lun 13:00 ★', transport:[{line:'Metro 8',name:'Opéra'},{line:'Metro 7',name:'Opéra'},{line:'RER A',name:'Auber'}],
  website:'https://www.operadeparis.fr', wikiIt:'Opéra Garnier',
  more:['Sotto il teatro c\'è un vero lago artificiale: ha ispirato Il fantasma dell\'Opera.','Il soffitto della sala è di Chagall (1964), dipinto sopra l\'originale.','Se ci sono prove la sala resta chiusa: il resto si visita comunque.']},
-{id:'lafayette', cat:'negozi', name:'Galeries Lafayette Haussmann', lat:48.8738, lng:2.3320, emoji:'🎄',
+{id:'lafayette', cat:'negozi', name:'Galeries Lafayette Haussmann', lat:48.87362, lng:2.33211, emoji:'🎄',
  addr:'40 Boulevard Haussmann, 75009 Paris',
  desc:'L\'albero di Natale gigante sotto la cupola in vetro e la terrazza panoramica gratuita all\'ultimo piano.',
  hours:'Tutti i giorni a dicembre', price:'Terrazza gratis', visitTime:'40 min', zone:'Opéra',
- when:'Lun 15:35 ★', transport:[{line:'Metro 7',name:'Chaussée d\'Antin–La Fayette'},{line:'Metro 9',name:'Chaussée d\'Antin–La Fayette'},{line:'RER A',name:'Auber'}],
+ when:'Lun 15:40 ★', transport:[{line:'Metro 7',name:'Chaussée d\'Antin–La Fayette'},{line:'Metro 9',name:'Chaussée d\'Antin–La Fayette'},{line:'RER A',name:'Auber'}],
  wikiIt:'Galeries Lafayette',
- more:['Uscite entro le 16:15, altrimenti rischiate di non entrare al Panthéon.','Dalla terrazza: tetti di Parigi, Opéra e Torre Eiffel di giorno.','La passerella di vetro sospesa sotto la cupola è al terzo piano.']},
+ more:['Uscite verso le 16:00: al Panthéon il biglietto gratis si fa alla cassa.','Dalla terrazza: tetti di Parigi, Opéra e Torre Eiffel di giorno.','La passerella di vetro sospesa sotto la cupola è al terzo piano.']},
 {id:'pantheon', cat:'monumenti', name:'Panthéon', lat:48.8462, lng:2.3464, emoji:'🏛',
  addr:'Place du Panthéon, 75005 Paris',
- desc:'Il pendolo di Foucault sotto la cupola e la cripta con Victor Hugo, Voltaire e Marie Curie.',
+ desc:'Il pendolo di Foucault sotto la cupola e la cripta con Victor Hugo, Voltaire e Marie Curie. Gratis per voi: niente prenotazione, si va alla cassa con la carta d\'identità.',
  hours:'10–18 · ultimo ingresso 17:15', price:'Gratis under 26 UE con documento', visitTime:'45 min', zone:'Quartiere Latino',
- when:'Lun 16:45 ★', transport:[{line:'RER B',name:'Luxembourg'}],
+ when:'Lun 16:30 ★', transport:[{line:'RER B',name:'Luxembourg'}],
  wikiIt:'Pantheon (Parigi)',
  more:['Il pendolo è una copia di quello con cui Foucault dimostrò la rotazione della Terra nel 1851.','Uscendo, a sinistra, c\'è Saint-Étienne-du-Mont.']},
 {id:'st_etienne', cat:'chiese', name:'Saint-Étienne-du-Mont', lat:48.8467, lng:2.3481, emoji:'⛪',
@@ -1892,21 +1925,21 @@ var attractions = [
  when:'Lun 18:00 ★', transport:[{line:'Metro 4',name:'Cité'},{line:'RER B',name:'Saint-Michel'}],
  wikiIt:'Cattedrale di Notre-Dame (Parigi)',
  more:['Dal Pont au Double si vede il fianco con la guglia nuova.','Sul sagrato c\'è il "punto zero" delle strade di Francia: da qui si misurano le distanze da Parigi.','Riaperta a dicembre 2024 dopo cinque anni di lavori.']},
-{id:'shakespeare', cat:'negozi', name:'Shakespeare and Company', lat:48.8526, lng:2.3471, emoji:'📚',
+{id:'shakespeare', cat:'negozi', name:'Shakespeare and Company', lat:48.85256, lng:2.34713, emoji:'📚',
  addr:'37 Rue de la Bûcherie, 75005 Paris',
  desc:'La libreria in inglese più famosa di Parigi, di fronte a Notre-Dame sulla riva sinistra.',
  hours:'Tutti i giorni, di solito fino alle 20', price:'Gratis entrare', visitTime:'30 min', zone:'Quartiere Latino',
  when:'Lun 18:20 ★', transport:[{line:'RER B',name:'Saint-Michel'},{line:'Metro 4',name:'Saint-Michel'}],
  wikiIt:'Shakespeare and Company',
  more:['Dentro non si fotografa: le foto si fanno fuori, con Notre-Dame sullo sfondo.','Al piano di sopra ci sono letti tra gli scaffali: ci dormono gli scrittori ospiti, i "Tumbleweeds".','Accanto c\'è il loro café, buono per una cioccolata calda.']},
-{id:'chartier', cat:'cibo', name:'Bouillon Chartier', lat:48.8719, lng:2.3434, emoji:'🍽',
+{id:'chartier', cat:'cibo', name:'Bouillon Chartier', lat:48.87192, lng:2.34303, emoji:'🍽',
  addr:'7 Rue du Faubourg Montmartre, 75009 Paris',
- desc:'Il salone storico del 1896 con i camerieri in gilet che scrivono il conto sulla tovaglia. Non si prenota: fila. È a 10 minuti dall\'hotel.',
+ desc:'Il salone storico del 1896 con i camerieri in gilet che scrivono il conto sulla tovaglia. Pranzo di lunedì dopo l\'Opéra: servizio continuato, non si prenota.',
  hours:'Tutti i giorni fino a mezzanotte', price:'Economico', visitTime:'1 ora', zone:'Grands Boulevards',
- when:'Lun 20:00', transport:[{line:'Metro 8',name:'Grands Boulevards'},{line:'Metro 9',name:'Grands Boulevards'}],
+ when:'Lun 14:30', transport:[{line:'Metro 8',name:'Grands Boulevards'},{line:'Metro 9',name:'Grands Boulevards'}],
  wikiEn:'Bouillon Chartier',
  more:['Il conto lo scrivono a penna sulla tovaglia di carta.','Gli appendiabiti sopra i tavoli sono originali: lasciate lì le giacche.']},
-{id:'caveau', cat:'locali', name:'Caveau de la Huchette', lat:48.8529, lng:2.3459, emoji:'🎷',
+{id:'caveau', cat:'locali', name:'Caveau de la Huchette', lat:48.85276, lng:2.34628, emoji:'🎷',
  addr:'5 Rue de la Huchette, 75005 Paris',
  desc:'Cantina medievale con jazz e swing dal vivo e gente che balla. Andate al set delle 23:00, arrivando alle 22:45.',
  hours:'Set alle 21:30, 23:00 e 00:30', price:'Studenti under 25: 10 € con il libretto', visitTime:'La serata', zone:'Quartiere Latino',
@@ -1914,90 +1947,1279 @@ var attractions = [
  wikiEn:'Caveau de la Huchette',
  more:['Non si prenota: si paga all\'ingresso.','È nel film La La Land: la scena del ballo è girata qui.','Ultima metro verso l\'1:00; dopo, Noctilien o taxi/Uber (circa 10 minuti fino all\'hotel).']},
 /* --- martedì --- */
-{id:'mamiche', cat:'cibo', name:'Mamiche', lat:48.8717, lng:2.3583, emoji:'🥐',
+{id:'mamiche', cat:'cibo', name:'Mamiche', lat:48.8706, lng:2.35971, emoji:'🥐',
  addr:'32 Rue du Château d\'Eau, 75010 Paris',
- desc:'Prima opzione per la colazione di martedì, a 5 minuti dall\'hotel: poi metro 4 + 1 fino a Hôtel de Ville.',
+ desc:'Colazione di martedì, a 5 minuti dall\'hotel: poi metro 4 + 1 fino a Hôtel de Ville.',
  hours:'Domenica e lunedì chiuso', price:'Colazione', visitTime:'25 min', zone:'10° arrondissement',
- when:'Mar 9:35 · opz. 1', transport:[{line:'Metro 4',name:'Château d\'Eau'}],
+ when:'Mar 9:35', transport:[{line:'Metro 4',name:'Château d\'Eau'}],
  more:['Si fa spesso la fila la mattina, ma scorre.','Buoni anche i sandwich, se volete uno spuntino per la giornata.']},
-{id:'pain_idees', cat:'cibo', name:'Du Pain et des Idées', lat:48.8706, lng:2.3633, emoji:'🥐',
+{id:'pain_idees', cat:'cibo', name:'Du Pain et des Idées', lat:48.87125, lng:2.36289, emoji:'🥐',
  addr:'34 Rue Yves Toudic, 75010 Paris',
- desc:'Seconda opzione per la colazione di martedì, a 10 minuti dall\'hotel: da provare l\'escargot pistache-chocolat. Poi metro 11 diretta da République a Hôtel de Ville.',
+ desc:'Colazione di riserva, a 10 minuti dall\'hotel: da provare l\'escargot pistache-chocolat. Poi metro 11 diretta da République a Hôtel de Ville.',
  hours:'Di solito lun–ven (controllate l\'orario)', price:'Colazione', visitTime:'25 min', zone:'Canal Saint-Martin',
- when:'Mar 9:35 · opz. 2', transport:[{line:'Metro 11',name:'République'},{line:'Metro 8',name:'République'}],
+ when:'Riserva', transport:[{line:'Metro 11',name:'République'},{line:'Metro 8',name:'République'}],
  more:['La boulangerie è in un negozio del 1889, con i soffitti dipinti originali.','Vicino c\'è il Canal Saint-Martin con le passerelle in ferro.']},
-{id:'fred', cat:'cibo', name:'Aux Merveilleux de Fred', lat:48.8553, lng:2.3557, emoji:'🧁',
+{id:'fred', cat:'cibo', name:'Aux Merveilleux de Fred', lat:48.85571, lng:2.35641, emoji:'🧁',
  addr:'24 Rue du Pont Louis-Philippe, 75004 Paris',
  desc:'Il pangocciolo: i loro cramiques e le meringhe "merveilleux". Tenetelo come dolce per il pranzo.',
  hours:'Lunedì chiuso', price:'Economico', visitTime:'10 min', zone:'Marais',
  when:'Mar 10:20 ★', transport:[{line:'Metro 1',name:'Hôtel de Ville'},{line:'Metro 11',name:'Hôtel de Ville'}],
- more:['Il "cramique" è la brioche con le gocce di cioccolato: il pangocciolo.','Da qui metro 1 da Hôtel de Ville fino a Concorde.']},
-{id:'senghor', cat:'viste', name:'Passerelle Léopold-Sédar-Senghor', lat:48.8624, lng:2.3249, emoji:'🌉',
+ more:['Il "cramique" è la brioche con le gocce di cioccolato: il pangocciolo.','Da qui metro 1 diretta da Hôtel de Ville fino a Champs-Élysées–Clemenceau, per il Petit Palais.']},
+{id:'senghor', cat:'viste', name:'Passerelle Léopold-Sédar-Senghor', lat:48.86189, lng:2.3247, emoji:'🌉',
  addr:'Passerelle Léopold-Sédar-Senghor, 75007 Paris',
  desc:'La passerella pedonale tra le Tuileries e l\'Orsay: dal centro si vede la Torre Eiffel di giorno, con il Louvre alle spalle.',
  hours:'Sempre accessibile', price:'Gratis', visitTime:'5 min', zone:'Orsay',
- when:'Mar 10:35', transport:[{line:'Metro 1',name:'Concorde'},{line:'Metro 1',name:'Tuileries'}],
+ when:'Facoltativa', transport:[{line:'Metro 1',name:'Concorde'},{line:'Metro 1',name:'Tuileries'}],
  wikiEn:'Passerelle Léopold-Sédar-Senghor'},
-{id:'orsay', cat:'musei', name:'Musée d\'Orsay', lat:48.8600, lng:2.3266, emoji:'🕰',
+{id:'orsay', cat:'musei', name:'Musée d\'Orsay', lat:48.85996, lng:2.32656, emoji:'🕰',
  addr:'Esplanade Valéry Giscard d\'Estaing, 75007 Paris',
  desc:'Gli impressionisti al 5° piano, Van Gogh e il grande orologio per la foto controluce.',
- hours:'9:30–18 · lunedì chiuso', price:'Gratis under 26 UE con documento (biglietto a orario)', visitTime:'1 h 15', zone:'Orsay',
- when:'Mar 10:45 ★', transport:[{line:'Metro 1',name:'Tuileries'},{line:'Metro 1',name:'Concorde'}],
+ hours:'9:30–18 · lunedì chiuso', price:'Prenotato dom 14:30', visitTime:'1 h 15', zone:'Orsay',
+ when:'Dom 14:30 ★', transport:[{line:'Metro 1',name:'Tuileries'},{line:'Metro 1',name:'Concorde'}],
  website:'https://www.musee-orsay.fr', wikiIt:'Museo d\'Orsay',
- more:['Era una stazione ferroviaria, costruita per l\'Esposizione del 1900.','L\'orologio da fotografare controluce è al 5° piano, accanto alle sale degli impressionisti.','Qui c\'è il "Bal au moulin de la Galette" di Renoir: il mulino che avete visto domenica.','Se siete in ritardo, accorciate qui: la navetta delle 13:30 non si sposta.']},
-{id:'petit_vendome', cat:'cibo', name:'Le Petit Vendôme', lat:48.8689, lng:2.3298, emoji:'🥖',
+ more:['Era una stazione ferroviaria, costruita per l\'Esposizione del 1900.','L\'orologio da fotografare controluce è al 5° piano, accanto alle sale degli impressionisti.','Qui c\'è il "Bal au moulin de la Galette" di Renoir: il mulino lo vedete lunedì mattina.','Alle 15:45 uscite: alle 16:30 vi aspetta il Louvre.']},
+{id:'petit_vendome', cat:'cibo', name:'Le Petit Vendôme', lat:48.86881, lng:2.3298, emoji:'🥖',
  addr:'8 Rue des Capucines, 75002 Paris',
- desc:'Prima opzione per il pranzo di martedì (consigliata): jambon-beurre da asporto. 20 minuti a piedi dall\'Orsay per le Tuileries e Place Vendôme, poi alle 12:35 metro 7 da Opéra a Poissonnière.',
+ desc:'Il pranzo di martedì: jambon-beurre da asporto dopo il Trocadéro. Metro 9 fino a Havre-Caumartin, poi alle 12:05 metro 7 da Opéra a Poissonnière.',
  hours:'Chiuso nel weekend', price:'Economico', visitTime:'20 min', zone:'Opéra',
- when:'Mar 12:00 · opz. 1', transport:[{line:'Metro 7',name:'Opéra'},{line:'Metro 8',name:'Madeleine'}],
+ when:'Mar 11:55 ★', transport:[{line:'Metro 7',name:'Opéra'},{line:'Metro 8',name:'Madeleine'}],
  more:['Il jambon-beurre è considerato uno dei migliori di Parigi.','Sulla strada passate per Place Vendôme.']},
-{id:'creperie', cat:'cibo', name:'La Crêperie Française', lat:48.8711, lng:2.3076, emoji:'🥞',
+{id:'creperie', cat:'cibo', name:'La Crêperie Française', lat:48.87095, lng:2.30845, emoji:'🥞',
  addr:'29 Rue de Ponthieu, 75008 Paris',
- desc:'Seconda opzione per il pranzo di martedì: crêpe da asporto. 25 minuti a piedi dall\'Orsay sul Pont Alexandre III, poi alle 12:35 metro 9 da Franklin D. Roosevelt a Bonne Nouvelle. Meno margine.',
+ desc:'Crêpe da asporto vicino agli Champs-Élysées, a 2 minuti dalla metro 9 Franklin D. Roosevelt. Con la navetta delle 13:00 martedì non c\'è tempo: tenetela di riserva.',
  hours:'Tutti i giorni', price:'Economico', visitTime:'20 min', zone:'Champs-Élysées',
- when:'Mar 12:00 · opz. 2', transport:[{line:'Metro 9',name:'Franklin D. Roosevelt'},{line:'Metro 1',name:'Franklin D. Roosevelt'}],
+ when:'Riserva', transport:[{line:'Metro 9',name:'Franklin D. Roosevelt'},{line:'Metro 1',name:'Franklin D. Roosevelt'}],
  more:['Le preparano davanti a voi sulla piastra, farine bretoni.']}
 ];
 
+/* ── 7b. POSTI DELLA LISTA (non in itinerario) ─────────── */
+var EXTRA = [
+{
+"id": "pont_neuf",
+"cat": "monumenti",
+"name": "Pont Neuf",
+"lat": 48.8567,
+"lng": 2.34084,
+"emoji": "🌉",
+"addr": "Pont Neuf, 75001",
+"desc": "Il ponte più antico di Parigi, finito nel 1607. Dalla tua lista: girate l'isola con calma, a piedi.",
+"zone": "Île de la Cité",
+"lista": 1,
+"wikiIt": "Pont Neuf"
+},
+{
+"id": "vert_galant",
+"cat": "viste",
+"name": "Square du Vert-Galant",
+"lat": 48.85749,
+"lng": 2.34017,
+"emoji": "🌳",
+"addr": "Square du Vert-Galant, 75001",
+"desc": "Il giardinetto sulla punta dell'isola, quasi a pelo d'acqua: uno dei posti più belli per guardare la Senna.",
+"zone": "Île de la Cité",
+"lista": 1,
+"wikiIt": "Square du Vert-Galant"
+},
+{
+"id": "place_dauphine",
+"cat": "viste",
+"name": "Place Dauphine",
+"lat": 48.85633,
+"lng": 2.34241,
+"emoji": "🏘",
+"addr": "Place Dauphine, 75001",
+"desc": "Piazzetta triangolare tranquilla, nascosta dietro il Pont Neuf.",
+"zone": "Île de la Cité",
+"lista": 1,
+"wikiIt": "Place Dauphine"
+},
+{
+"id": "horloge",
+"cat": "monumenti",
+"name": "Tour de l'Horloge",
+"lat": 48.85625,
+"lng": 2.34623,
+"emoji": "🕰",
+"addr": "Angolo Bd du Palais / Quai de l'Horloge, 75001",
+"desc": "L'orologio pubblico più antico di Parigi, sulla torre della Conciergerie.",
+"zone": "Île de la Cité",
+"lista": 1
+},
+{
+"id": "sainte_chapelle",
+"cat": "chiese",
+"name": "Sainte-Chapelle",
+"lat": 48.85538,
+"lng": 2.34496,
+"emoji": "⛪",
+"addr": "10 Bd du Palais, 75001",
+"desc": "La cappella gotica con le vetrate altissime: da vedere di giorno, con il sole. Gratis under 26 UE, ma si prenota l'orario sul sito.",
+"zone": "Île de la Cité",
+"lista": 1,
+"wikiIt": "Sainte-Chapelle",
+"price": "Gratis under 26 UE (con prenotazione)"
+},
+{
+"id": "fleurs",
+"cat": "viste",
+"name": "Marché aux Fleurs",
+"lat": 48.85515,
+"lng": 2.34767,
+"emoji": "💐",
+"addr": "Place Louis Lépine, 75004",
+"desc": "Il mercato dei fiori sotto le tettoie in ferro, tra Notre-Dame e la Sainte-Chapelle.",
+"zone": "Île de la Cité",
+"lista": 1
+},
+{
+"id": "ile_st_louis",
+"cat": "viste",
+"name": "Pont Saint-Louis e Île Saint-Louis",
+"lat": 48.85276,
+"lng": 2.35269,
+"emoji": "🏝",
+"addr": "Pont Saint-Louis, 75004",
+"desc": "Dalla tua lista: dietro Notre-Dame attraversate il Pont Saint-Louis e fate un giro sull'isola accanto.",
+"zone": "Île Saint-Louis",
+"lista": 1,
+"wikiIt": "Île Saint-Louis"
+},
+{
+"id": "stravinsky",
+"cat": "viste",
+"name": "Fontaine Stravinsky",
+"lat": 48.85948,
+"lng": 2.35155,
+"emoji": "⛲",
+"addr": "Place Igor-Stravinsky, 75004",
+"desc": "La fontana con le sculture colorate di Niki de Saint Phalle, accanto al Centre Pompidou.",
+"zone": "Marais",
+"lista": 1,
+"wikiIt": "Fontana Stravinskij"
+},
+{
+"id": "pompidou",
+"cat": "musei",
+"name": "Centre Pompidou",
+"lat": 48.86083,
+"lng": 2.3517,
+"emoji": "🏗",
+"addr": "Place Georges-Pompidou, 75004",
+"desc": "Il museo con i tubi colorati fuori. Attenzione: è chiuso per lavori di ristrutturazione, quindi niente scale mobili panoramiche.",
+"zone": "Marais",
+"lista": 1,
+"wikiIt": "Centre Georges Pompidou"
+},
+{
+"id": "rue_temple_95",
+"cat": "viste",
+"name": "95 Rue du Temple",
+"lat": 48.86205,
+"lng": 2.35693,
+"emoji": "🚪",
+"addr": "95 Rue du Temple, 75003",
+"desc": "Un indirizzo della tua lista nel Marais: un palazzo storico da vedere passando.",
+"zone": "Marais",
+"lista": 1
+},
+{
+"id": "enfants_rouges",
+"cat": "cibo",
+"name": "Marché des Enfants Rouges",
+"lat": 48.86287,
+"lng": 2.36204,
+"emoji": "🥙",
+"addr": "39 Rue de Bretagne, 75003",
+"desc": "Il mercato coperto più antico di Parigi, pieno di banchi di cibo da strada. ⚠️ Su Google risulta temporaneamente chiuso: controllate prima di andarci.",
+"zone": "Marais",
+"lista": 1,
+"wikiIt": "Marché des Enfants-Rouges"
+},
+{
+"id": "chez_alain",
+"cat": "cibo",
+"name": "Chez Alain Miam Miam",
+"lat": 48.86224,
+"lng": 2.36192,
+"emoji": "🥪",
+"addr": "26 Rue Charlot, 75003 (dentro il Marché des Enfants Rouges)",
+"desc": "Panini gourmet enormi e crêpe, fatti al momento. Si fa la fila.",
+"zone": "Marais",
+"lista": 1
+},
+{
+"id": "francs_bourgeois",
+"cat": "negozi",
+"name": "Rue des Francs-Bourgeois",
+"lat": 48.85784,
+"lng": 2.3604,
+"emoji": "🛍",
+"addr": "Rue des Francs-Bourgeois, 75003/75004",
+"desc": "La via dello shopping del Marais, aperta anche la domenica.",
+"zone": "Marais",
+"lista": 1
+},
+{
+"id": "rosiers",
+"cat": "viste",
+"name": "Rue des Rosiers",
+"lat": 48.85707,
+"lng": 2.35962,
+"emoji": "🥙",
+"addr": "Rue des Rosiers, 75004",
+"desc": "Il cuore del quartiere ebraico, famosa per i falafel da asporto.",
+"zone": "Marais",
+"lista": 1
+},
+{
+"id": "ste_catherine",
+"cat": "viste",
+"name": "Place du Marché-Sainte-Catherine",
+"lat": 48.85546,
+"lng": 2.3627,
+"emoji": "🌳",
+"addr": "Place du Marché-Sainte-Catherine, 75004",
+"desc": "Piazzetta pedonale con gli alberi, piccola e silenziosa.",
+"zone": "Marais",
+"lista": 1
+},
+{
+"id": "vosges",
+"cat": "monumenti",
+"name": "Place des Vosges",
+"lat": 48.85561,
+"lng": 2.36553,
+"emoji": "🏛",
+"addr": "Place des Vosges, 75004",
+"desc": "La piazza più antica di Parigi, tutta porticata con i palazzi di mattoni rossi.",
+"zone": "Marais",
+"lista": 1,
+"wikiIt": "Place des Vosges"
+},
+{
+"id": "victor_hugo",
+"cat": "musei",
+"name": "Maison de Victor Hugo",
+"lat": 48.85483,
+"lng": 2.36619,
+"emoji": "📖",
+"addr": "6 Place des Vosges, 75004",
+"desc": "La casa dove visse Victor Hugo, sulla Place des Vosges. La collezione permanente è gratis.",
+"zone": "Marais",
+"lista": 1,
+"price": "Gratis"
+},
+{
+"id": "village_st_paul",
+"cat": "negozi",
+"name": "Village Saint-Paul",
+"lat": 48.85347,
+"lng": 2.36169,
+"emoji": "🏘",
+"addr": "Rue Saint-Paul, 75004",
+"desc": "Cortili collegati tra loro con piccole botteghe di antiquariato.",
+"zone": "Marais",
+"lista": 1
+},
+{
+"id": "hotel_de_ville",
+"cat": "monumenti",
+"name": "Hôtel de Ville",
+"lat": 48.85648,
+"lng": 2.35241,
+"emoji": "🏛",
+"addr": "Place de l'Hôtel de Ville, 75004",
+"desc": "Il municipio di Parigi. A dicembre la piazza davanti di solito ha le decorazioni natalizie.",
+"zone": "Marais",
+"lista": 1,
+"wikiIt": "Hôtel de Ville (Parigi)"
+},
+{
+"id": "merci",
+"cat": "negozi",
+"name": "Merci",
+"lat": 48.86072,
+"lng": 2.36683,
+"emoji": "🎁",
+"addr": "111 Bd Beaumarchais, 75003",
+"desc": "Concept store su tre piani: design, vestiti e souvenir diversi dal solito. Dalla tua lista: per i souvenir.",
+"zone": "Marais",
+"lista": 1
+},
+{
+"id": "supreme",
+"cat": "negozi",
+"name": "Supreme",
+"lat": 48.8593,
+"lng": 2.36002,
+"emoji": "🛹",
+"addr": "20 Rue Barbette, 75003",
+"desc": "Il negozio Supreme di Parigi.",
+"zone": "Marais",
+"lista": 1
+},
+{
+"id": "stussy",
+"cat": "negozi",
+"name": "Stüssy",
+"lat": 48.86012,
+"lng": 2.35469,
+"emoji": "👕",
+"addr": "44 Rue du Temple, 75004",
+"desc": "Il negozio Stüssy, spesso con magliette esclusive di Parigi.",
+"zone": "Marais",
+"lista": 1
+},
+{
+"id": "french_bastards",
+"cat": "cibo",
+"name": "The French Bastards",
+"lat": 48.86079,
+"lng": 2.35454,
+"emoji": "🥐",
+"addr": "23 Rue Rambuteau, 75004",
+"desc": "Dalla tua lista: famosi per i cookie e le viennoiserie creative.",
+"zone": "Marais",
+"lista": 1
+},
+{
+"id": "junk",
+"cat": "cibo",
+"name": "Junk",
+"lat": 48.86267,
+"lng": 2.36372,
+"emoji": "🍔",
+"addr": "38 Rue de Saintonge, 75003",
+"desc": "Smash burger, dalla tua lista.",
+"zone": "Marais",
+"lista": 1
+},
+{
+"id": "alexandre_iii",
+"cat": "monumenti",
+"name": "Pont Alexandre III",
+"lat": 48.8639,
+"lng": 2.31356,
+"emoji": "🌉",
+"addr": "Pont Alexandre III, 75008",
+"desc": "Il ponte più decorato di Parigi, con le statue dorate. Di fronte al Petit e al Grand Palais.",
+"zone": "Champs-Élysées",
+"lista": 1,
+"wikiIt": "Ponte Alessandro III"
+},
+{
+"id": "champ_mars",
+"cat": "viste",
+"name": "Champ de Mars",
+"lat": 48.8558,
+"lng": 2.29838,
+"emoji": "🌳",
+"addr": "Champ de Mars, 75007",
+"desc": "Il grande prato sotto la Torre Eiffel: la vista dal basso.",
+"zone": "Torre Eiffel",
+"lista": 1,
+"wikiIt": "Campo di Marte (Parigi)"
+},
+{
+"id": "palais_royal",
+"cat": "viste",
+"name": "Giardini del Palais-Royal",
+"lat": 48.86497,
+"lng": 2.33781,
+"emoji": "🌳",
+"addr": "8 Rue de Montpensier, 75001",
+"desc": "Giardino tranquillo con le colonne bianche e nere di Buren, a due passi dal Louvre.",
+"zone": "Louvre",
+"lista": 1,
+"wikiIt": "Palais-Royal"
+},
+{
+"id": "passage_verdeau",
+"cat": "negozi",
+"name": "Passage Jouffroy e Passage Verdeau",
+"lat": 48.87237,
+"lng": 2.34214,
+"emoji": "📚",
+"addr": "9 Rue de la Grange-Batelière, 75009",
+"desc": "Gallerie coperte dell'Ottocento con librerie, negozietti e vecchie insegne. Sono vicino al Chartier.",
+"zone": "Grands Boulevards",
+"lista": 1
+},
+{
+"id": "printemps",
+"cat": "negozi",
+"name": "Printemps Haussmann",
+"lat": 48.87378,
+"lng": 2.32814,
+"emoji": "🛍",
+"addr": "64 Bd Haussmann, 75009",
+"desc": "Il grande magazzino accanto alle Galeries Lafayette, con le vetrine di Natale.",
+"zone": "Opéra",
+"lista": 1
+},
+{
+"id": "rivoli59",
+"cat": "musei",
+"name": "59 Rivoli",
+"lat": 48.85922,
+"lng": 2.34567,
+"emoji": "🎨",
+"addr": "59 Rue de Rivoli, 75001",
+"desc": "Palazzo occupato dagli artisti, con la scala a chiocciola dipinta. Mostre gratis. Chiuso il lunedì, apre dalle 13.",
+"zone": "Louvre",
+"lista": 1,
+"price": "Gratis"
+},
+{
+"id": "vendome",
+"cat": "viste",
+"name": "Luci di Place Vendôme",
+"lat": 48.8674,
+"lng": 2.32956,
+"emoji": "✨",
+"addr": "Place Vendôme, 75001",
+"desc": "Dalla tua lista dei mercatini e delle luci: a dicembre la piazza è decorata con gli alberi illuminati.",
+"zone": "Opéra",
+"lista": 1,
+"wikiIt": "Place Vendôme"
+},
+{
+"id": "dior",
+"cat": "viste",
+"name": "Luci del Dior · 30 Montaigne",
+"lat": 48.86685,
+"lng": 2.30638,
+"emoji": "✨",
+"addr": "30 Avenue Montaigne, 75008",
+"desc": "Dalla tua lista: la facciata di Dior illuminata per Natale.",
+"zone": "Champs-Élysées",
+"lista": 1
+},
+{
+"id": "parc_monceau",
+"cat": "viste",
+"name": "Parc Monceau",
+"lat": 48.87968,
+"lng": 2.30896,
+"emoji": "🌳",
+"addr": "35 Bd de Courcelles, 75008",
+"desc": "Parco elegante con colonnati e laghetto, lontano dai turisti.",
+"zone": "17° / 8°",
+"lista": 1,
+"wikiIt": "Parc Monceau"
+},
+{
+"id": "abbesses",
+"cat": "viste",
+"name": "Place des Abbesses",
+"lat": 48.88431,
+"lng": 2.33874,
+"emoji": "⛲",
+"addr": "Place des Abbesses, 75018",
+"desc": "La piazza con l'ingresso Art Nouveau della metro, accanto al Muro dei Ti amo.",
+"zone": "Montmartre",
+"lista": 1
+},
+{
+"id": "rue_st_vincent",
+"cat": "viste",
+"name": "Rue Saint-Vincent",
+"lat": 48.88858,
+"lng": 2.34109,
+"emoji": "🛤",
+"addr": "Rue Saint-Vincent, 75018",
+"desc": "La via in salita con i lampioni, accanto alla vigna e alla Maison Rose.",
+"zone": "Montmartre",
+"lista": 1
+},
+{
+"id": "vigne",
+"cat": "viste",
+"name": "Vigne di Montmartre",
+"lat": 48.88832,
+"lng": 2.34024,
+"emoji": "🍇",
+"addr": "Rue des Saules, 75018",
+"desc": "L'ultima vigna di Parigi, all'angolo tra Rue des Saules e Rue Saint-Vincent.",
+"zone": "Montmartre",
+"lista": 1
+},
+{
+"id": "passe_muraille",
+"cat": "viste",
+"name": "Le Passe-Muraille",
+"lat": 48.88755,
+"lng": 2.33804,
+"emoji": "🧱",
+"addr": "Place Marcel-Aymé, 75018",
+"desc": "La statua dell'uomo che esce dal muro.",
+"zone": "Montmartre",
+"lista": 1
+},
+{
+"id": "cottin",
+"cat": "viste",
+"name": "Passage Cottin",
+"lat": 48.88779,
+"lng": 2.34614,
+"emoji": "🪜",
+"addr": "Passage Cottin, 75018",
+"desc": "La scalinata ripida con il Sacré-Cœur in cima: una delle foto classiche.",
+"zone": "Montmartre",
+"lista": 1
+},
+{
+"id": "villa_leandre",
+"cat": "viste",
+"name": "Villa Léandre",
+"lat": 48.88838,
+"lng": 2.33506,
+"emoji": "🏡",
+"addr": "Villa Léandre, 75018",
+"desc": "Stradina chiusa con le casette di mattoni in stile inglese.",
+"zone": "Montmartre",
+"lista": 1
+},
+{
+"id": "cite_midi",
+"cat": "viste",
+"name": "Cité du Midi",
+"lat": 48.88345,
+"lng": 2.33565,
+"emoji": "🏘",
+"addr": "Cité du Midi, 75018",
+"desc": "Vicoletto acciottolato nascosto, vicino al Moulin Rouge.",
+"zone": "Pigalle",
+"lista": 1
+},
+{
+"id": "parc_turlure",
+"cat": "viste",
+"name": "Parc de la Turlure",
+"lat": 48.8878,
+"lng": 2.34373,
+"emoji": "🌳",
+"addr": "1 Rue de la Bonne, 75018",
+"desc": "Il giardino a terrazze dietro il Sacré-Cœur, con la vista sul retro della basilica.",
+"zone": "Montmartre",
+"lista": 1
+},
+{
+"id": "halle_st_pierre",
+"cat": "musei",
+"name": "Halle Saint-Pierre",
+"lat": 48.88475,
+"lng": 2.34451,
+"emoji": "🎨",
+"addr": "2 Rue Ronsard, 75018",
+"desc": "Museo di arte naïf sotto il Sacré-Cœur, con un piccolo café. A novembre 2026 un tratto di Rue Ronsard è stato chiuso per precauzione: controllate l'accesso.",
+"zone": "Montmartre",
+"lista": 1
+},
+{
+"id": "bistrot_baguette",
+"cat": "cibo",
+"name": "Boulangerie Bistrot Baguette",
+"lat": 48.88727,
+"lng": 2.33335,
+"emoji": "🥖",
+"addr": "22 Rue Caulaincourt, 75018",
+"desc": "Dalla tua lista: baguette farcite da asporto.",
+"zone": "Montmartre",
+"lista": 1
+},
+{
+"id": "broceliande",
+"cat": "cibo",
+"name": "Crêperie Brocéliande",
+"lat": 48.8844,
+"lng": 2.34113,
+"emoji": "🥞",
+"addr": "15 Rue des Trois Frères, 75018",
+"desc": "Crêperie bretone piccola e accogliente. Meglio prenotare.",
+"zone": "Montmartre",
+"lista": 1
+},
+{
+"id": "comptoir_madeleine",
+"cat": "cibo",
+"name": "Le Comptoir de Madeleine",
+"lat": 48.8806,
+"lng": 2.33864,
+"emoji": "🧁",
+"addr": "17 Rue Victor Massé, 75009",
+"desc": "Madeleine sfornate al momento, in vari gusti. Chiuso il lunedì.",
+"zone": "Pigalle",
+"lista": 1
+},
+{
+"id": "leonie",
+"cat": "cibo",
+"name": "Léonie",
+"lat": 48.88145,
+"lng": 2.34505,
+"emoji": "🥐",
+"addr": "15 Av. Trudaine, 75009",
+"desc": "Panetteria artigianale di quartiere: croissant, cinnamon roll e quiche.",
+"zone": "Pigalle",
+"lista": 1
+},
+{
+"id": "kuna_naan",
+"cat": "cibo",
+"name": "Kuna Naan",
+"lat": 48.87999,
+"lng": 2.33411,
+"emoji": "🫓",
+"addr": "39 Rue Jean-Baptiste Pigalle, 75009",
+"desc": "Naan ripieni, anche alla raclette. Locale minuscolo, spesso con fila.",
+"zone": "Pigalle",
+"lista": 1
+},
+{
+"id": "pink_mamma",
+"cat": "cibo",
+"name": "Pink Mamma",
+"lat": 48.88195,
+"lng": 2.33453,
+"emoji": "🍝",
+"addr": "20bis Rue de Douai, 75009",
+"desc": "Il ristorante italiano su quattro piani, famoso sui social. Va prenotato.",
+"zone": "Pigalle",
+"lista": 1
+},
+{
+"id": "mansart",
+"cat": "locali",
+"name": "Le Mansart",
+"lat": 48.88208,
+"lng": 2.33354,
+"emoji": "🍷",
+"addr": "1 Rue Mansart, 75009",
+"desc": "Bistrot e bar di quartiere, vivace la sera.",
+"zone": "Pigalle",
+"lista": 1
+},
+{
+"id": "mouffetard",
+"cat": "viste",
+"name": "Rue Mouffetard",
+"lat": 48.84219,
+"lng": 2.34978,
+"emoji": "🛤",
+"addr": "Rue Mouffetard, 75005",
+"desc": "Una delle vie più antiche di Parigi, piena di localini. Qui c'è anche Au P'tit Grec.",
+"zone": "Quartiere Latino",
+"lista": 1
+},
+{
+"id": "arenes",
+"cat": "monumenti",
+"name": "Arènes de Lutèce",
+"lat": 48.84512,
+"lng": 2.35284,
+"emoji": "🏟",
+"addr": "49 Rue Monge, 75005",
+"desc": "I resti dell'anfiteatro romano, nascosti in un giardino. Gratis.",
+"zone": "Quartiere Latino",
+"lista": 1,
+"wikiIt": "Arene di Lutezia",
+"price": "Gratis"
+},
+{
+"id": "luxembourg",
+"cat": "viste",
+"name": "Jardin du Luxembourg",
+"lat": 48.84661,
+"lng": 2.33633,
+"emoji": "🌳",
+"addr": "Rue de Médicis, 75006",
+"desc": "Il giardino del Senato, a pochi minuti dal Panthéon. In inverno chiude verso le 16:30.",
+"zone": "Saint-Germain",
+"lista": 1,
+"wikiIt": "Giardino del Lussemburgo"
+},
+{
+"id": "cour_commerce",
+"cat": "viste",
+"name": "Cour du Commerce Saint-André",
+"lat": 48.85307,
+"lng": 2.33909,
+"emoji": "🛤",
+"addr": "Cour du Commerce Saint-André, 75006",
+"desc": "Passaggio acciottolato del Settecento, con il retro del Procope.",
+"zone": "Saint-Germain",
+"lista": 1
+},
+{
+"id": "st_sulpice",
+"cat": "chiese",
+"name": "Saint-Sulpice",
+"lat": 48.85098,
+"lng": 2.33501,
+"emoji": "⛪",
+"addr": "2 Rue Palatine, 75006",
+"desc": "Chiesa enorme con gli affreschi di Delacroix e la meridiana del Codice da Vinci. Gratis.",
+"zone": "Saint-Germain",
+"lista": 1,
+"wikiIt": "Saint-Sulpice (Parigi)",
+"price": "Gratis"
+},
+{
+"id": "flore",
+"cat": "cibo",
+"name": "Café de Flore",
+"lat": 48.85416,
+"lng": 2.3326,
+"emoji": "☕",
+"addr": "172 Bd Saint-Germain, 75006",
+"desc": "Il café storico degli intellettuali. Caro, ma ci si va per l'atmosfera.",
+"zone": "Saint-Germain",
+"lista": 1
+},
+{
+"id": "deux_magots",
+"cat": "cibo",
+"name": "Les Deux Magots",
+"lat": 48.85424,
+"lng": 2.33318,
+"emoji": "☕",
+"addr": "6 Place Saint-Germain-des-Prés, 75006",
+"desc": "L'altro café storico, accanto al Flore.",
+"zone": "Saint-Germain",
+"lista": 1
+},
+{
+"id": "st_germain",
+"cat": "chiese",
+"name": "Saint-Germain-des-Prés",
+"lat": 48.85399,
+"lng": 2.33449,
+"emoji": "⛪",
+"addr": "3 Place Saint-Germain-des-Prés, 75006",
+"desc": "La chiesa più antica di Parigi, restaurata da poco con le volte blu e oro. Gratis.",
+"zone": "Saint-Germain",
+"lista": 1,
+"wikiIt": "Abbazia di Saint-Germain-des-Prés",
+"price": "Gratis"
+},
+{
+"id": "buci",
+"cat": "viste",
+"name": "Rue de Buci",
+"lat": 48.85387,
+"lng": 2.33715,
+"emoji": "🛤",
+"addr": "Rue de Buci, 75006",
+"desc": "Via animata con café e banchi di frutta.",
+"zone": "Saint-Germain",
+"lista": 1
+},
+{
+"id": "jardin_plantes",
+"cat": "viste",
+"name": "Jardin des Plantes",
+"lat": 48.84391,
+"lng": 2.35966,
+"emoji": "🌿",
+"addr": "57 Rue Cuvier, 75005",
+"desc": "L'orto botanico. D'inverno ci sono spesso le luci di Natale (a pagamento).",
+"zone": "Quartiere Latino",
+"lista": 1,
+"wikiIt": "Jardin des plantes"
+},
+{
+"id": "mosquee",
+"cat": "monumenti",
+"name": "Grande Mosquée de Paris",
+"lat": 48.84215,
+"lng": 2.3551,
+"emoji": "🕌",
+"addr": "2bis Place du Puits de l'Ermite, 75005",
+"desc": "Cortili e giardino in stile moresco. Il café serve tè alla menta e dolci.",
+"zone": "Quartiere Latino",
+"lista": 1,
+"wikiIt": "Grande Moschea di Parigi"
+},
+{
+"id": "procope",
+"cat": "cibo",
+"name": "Le Procope",
+"lat": 48.85299,
+"lng": 2.3388,
+"emoji": "🍽",
+"addr": "13 Rue de l'Ancienne Comédie, 75006",
+"desc": "Il café-ristorante più antico di Parigi (1686): cena francese tipica. Va prenotato.",
+"zone": "Saint-Germain",
+"lista": 1
+},
+{
+"id": "specimen",
+"cat": "cibo",
+"name": "Spécimen Burger",
+"lat": 48.85191,
+"lng": 2.33501,
+"emoji": "🍔",
+"addr": "3 Rue Guisarde, 75006",
+"desc": "Smash burger, dalla tua lista. Non si prenota.",
+"zone": "Saint-Germain",
+"lista": 1
+},
+{
+"id": "landemaine",
+"cat": "cibo",
+"name": "Maison Landemaine",
+"lat": 48.83869,
+"lng": 2.35086,
+"emoji": "🥖",
+"addr": "123 Rue Monge, 75005",
+"desc": "Catena di boulangerie con tante sedi in città: questa è vicino a Rue Mouffetard.",
+"zone": "Quartiere Latino",
+"lista": 1
+},
+{
+"id": "camoens",
+"cat": "viste",
+"name": "Avenue de Camoëns",
+"lat": 48.85973,
+"lng": 2.28606,
+"emoji": "📸",
+"addr": "Avenue de Camoëns, 75016",
+"desc": "Punto foto: la scalinata in fondo alla via con la Torre Eiffel dietro.",
+"zone": "Trocadéro",
+"lista": 1
+},
+{
+"id": "av_new_york",
+"cat": "viste",
+"name": "Avenue de New York",
+"lat": 48.86257,
+"lng": 2.29412,
+"emoji": "📸",
+"addr": "Avenue de New York, 75016",
+"desc": "Punto foto lungo la Senna, con la Torre di fronte.",
+"zone": "Trocadéro",
+"lista": 1
+},
+{
+"id": "port_debilly",
+"cat": "viste",
+"name": "Port Debilly",
+"lat": 48.86043,
+"lng": 2.29155,
+"emoji": "📸",
+"addr": "Port Debilly, 75016",
+"desc": "La banchina sotto la passerella Debilly: Torre Eiffel vista dal fiume.",
+"zone": "Trocadéro",
+"lista": 1
+},
+{
+"id": "buenos_ayres",
+"cat": "viste",
+"name": "Rue Buenos-Ayres",
+"lat": 48.85706,
+"lng": 2.29214,
+"emoji": "📸",
+"addr": "Rue Buenos-Ayres, 75007",
+"desc": "Punto foto: la via stretta che inquadra la Torre.",
+"zone": "Torre Eiffel",
+"lista": 1
+},
+{
+"id": "monttessuy",
+"cat": "viste",
+"name": "Rue de Monttessuy",
+"lat": 48.85955,
+"lng": 2.29922,
+"emoji": "📸",
+"addr": "Rue de Monttessuy, 75007",
+"desc": "Il punto foto più famoso: la Torre in fondo alla via, tra i palazzi.",
+"zone": "Torre Eiffel",
+"lista": 1
+},
+{
+"id": "howea",
+"cat": "viste",
+"name": "L'Howea",
+"lat": 48.85988,
+"lng": 2.30047,
+"emoji": "💐",
+"addr": "18 Av. Rapp, 75007",
+"desc": "Il fioraio all'angolo con la Torre Eiffel sullo sfondo: punto foto della tua lista.",
+"zone": "Torre Eiffel",
+"lista": 1
+},
+{
+"id": "gigi",
+"cat": "cibo",
+"name": "Gigi",
+"lat": 48.86557,
+"lng": 2.30301,
+"emoji": "🍸",
+"addr": "15 Av. Montaigne, 75008",
+"desc": "Ristorante italiano sul tetto, con vista sulla Torre. Molto caro, va prenotato.",
+"zone": "Champs-Élysées",
+"lista": 1
+},
+{
+"id": "creperie_eiffel",
+"cat": "cibo",
+"name": "La Crêperie Eiffel",
+"lat": 48.85888,
+"lng": 2.29841,
+"emoji": "🥞",
+"addr": "Rue de Monttessuy, 75007",
+"desc": "Crêpe accanto alla Torre, sulla via del punto foto.",
+"zone": "Torre Eiffel",
+"lista": 1
+},
+{
+"id": "carette",
+"cat": "cibo",
+"name": "Carette",
+"lat": 48.86371,
+"lng": 2.28721,
+"emoji": "☕",
+"addr": "4 Place du Trocadéro, 75016",
+"desc": "Dalla tua lista: la cioccolata calda con la panna, davanti al Trocadéro. Spesso c'è da aspettare il tavolo.",
+"zone": "Trocadéro",
+"lista": 1
+},
+{
+"id": "ritz",
+"cat": "cibo",
+"name": "Ritz Paris Le Comptoir",
+"lat": 48.86886,
+"lng": 2.32766,
+"emoji": "🥐",
+"addr": "38 Rue Cambon, 75001",
+"desc": "La pasticceria del Ritz: madeleine, flan e croissant. Pochi tavoli.",
+"zone": "Opéra",
+"lista": 1
+},
+{
+"id": "ysl",
+"cat": "cibo",
+"name": "Café Saint Laurent",
+"lat": 48.86516,
+"lng": 2.33075,
+"emoji": "☕",
+"addr": "8 Rue du 29 Juillet, 75001",
+"desc": "Dalla tua lista: il café di Saint Laurent, quello degli accendini da 5 €.",
+"zone": "Tuileries",
+"lista": 1
+},
+{
+"id": "starbucks_opera",
+"cat": "cibo",
+"name": "Starbucks Opéra",
+"lat": 48.8709,
+"lng": 2.33378,
+"emoji": "☕",
+"addr": "3 Bd des Capucines, 75002",
+"desc": "Lo Starbucks dentro un palazzo dell'Ottocento con soffitti decorati.",
+"zone": "Opéra",
+"lista": 1
+},
+{
+"id": "louvard",
+"cat": "cibo",
+"name": "Maison Louvard",
+"lat": 48.87572,
+"lng": 2.34061,
+"emoji": "🍪",
+"addr": "11 Rue de Châteaudun, 75009",
+"desc": "Dalla tua lista: il \"crookie\", croissant ripieno di cookie.",
+"zone": "Opéra",
+"lista": 1
+},
+{
+"id": "biche",
+"cat": "cibo",
+"name": "Biche",
+"lat": 48.87337,
+"lng": 2.30921,
+"emoji": "🍽",
+"addr": "129 Rue du Faubourg Saint-Honoré, 75008",
+"desc": "Bistrot francese tradizionale. Meglio prenotare.",
+"zone": "Champs-Élysées",
+"lista": 1
+},
+{
+"id": "office",
+"cat": "cibo",
+"name": "L'Office",
+"lat": 48.87397,
+"lng": 2.34739,
+"emoji": "🍽",
+"addr": "3 Rue Richer, 75009",
+"desc": "Bistrot di cucina francese creativa, vicino all'hotel. Va prenotato.",
+"zone": "Grands Boulevards",
+"lista": 1
+},
+{
+"id": "bo_mie",
+"cat": "cibo",
+"name": "BO&MIE",
+"lat": 48.87055,
+"lng": 2.30595,
+"emoji": "🥐",
+"addr": "60 Av. des Champs-Élysées, 75008 (Galeries Lafayette)",
+"desc": "Dalla tua lista: croissant, anche al lampone. Ci sono più sedi in città.",
+"zone": "Champs-Élysées",
+"lista": 1
+},
+{
+"id": "pleincoeur",
+"cat": "cibo",
+"name": "Atelier Pleincoeur",
+"lat": 48.88933,
+"lng": 2.31469,
+"emoji": "🥐",
+"addr": "12 Rue Mstislav Rostropovitch, 75017",
+"desc": "Dalla tua lista: pain suisse e cioccolato fatto da loro. Un po' fuori mano.",
+"zone": "17°",
+"lista": 1
+},
+{
+"id": "back_to_back",
+"cat": "cibo",
+"name": "Back to Back",
+"lat": 48.87704,
+"lng": 2.3532,
+"emoji": "🍔",
+"addr": "26 Rue de Chabrol, 75010",
+"desc": "Smash burger dalla tua lista, a 5 minuti dall'hotel.",
+"zone": "Gare de l'Est",
+"lista": 1
+},
+{
+"id": "utopie",
+"cat": "cibo",
+"name": "Boulangerie Utopie",
+"lat": 48.86538,
+"lng": 2.36876,
+"emoji": "🥖",
+"addr": "20 Rue Jean-Pierre Timbaud, 75011",
+"desc": "Boulangerie premiata: baguette al carbone e pain suisse. Chiusa il lunedì.",
+"zone": "République",
+"lista": 1
+},
+{
+"id": "panifacture",
+"cat": "cibo",
+"name": "La Panifacture",
+"lat": 48.86619,
+"lng": 2.37705,
+"emoji": "🍮",
+"addr": "104 Rue Saint-Maur, 75011",
+"desc": "Dalla tua lista: flan e pain suisse.",
+"zone": "Oberkampf",
+"lista": 1
+},
+{
+"id": "black_angus",
+"cat": "cibo",
+"name": "Black Angus République",
+"lat": 48.86679,
+"lng": 2.36571,
+"emoji": "🥩",
+"addr": "8 Place de la République, 75011",
+"desc": "Entrecôte con la salsa verde, alternativa all'Atelier. Va prenotato.",
+"zone": "République",
+"lista": 1
+},
+{
+"id": "chez_gaston",
+"cat": "cibo",
+"name": "Chez Gaston",
+"lat": 48.86433,
+"lng": 2.37124,
+"emoji": "🍳",
+"addr": "112 Bd Richard-Lenoir, 75011",
+"desc": "Brunch dalla tua lista.",
+"zone": "Oberkampf",
+"lista": 1
+},
+{
+"id": "patate",
+"cat": "cibo",
+"name": "Patati Patata",
+"lat": 48.85299,
+"lng": 2.37429,
+"emoji": "🍟",
+"addr": "51 Rue de Lappe, 75011",
+"desc": "Patate ripiene, vicino all'Atelier di Bastille.",
+"zone": "Bastille",
+"lista": 1
+},
+{
+"id": "be_nina",
+"cat": "negozi",
+"name": "Be Nina · vintage",
+"lat": 48.87153,
+"lng": 2.37591,
+"emoji": "👗",
+"addr": "110 Rue du Faubourg du Temple, 75011",
+"desc": "Il vintage market della tua lista. Chiude alle 20.",
+"zone": "Belleville",
+"lista": 1,
+"when": "Lun 19:00 ★"
+},
+{
+"id": "josselin",
+"cat": "cibo",
+"name": "Crêperie le Petit Josselin",
+"lat": 48.84187,
+"lng": 2.32556,
+"emoji": "🥞",
+"addr": "59 Rue du Montparnasse, 75014",
+"desc": "Crêperie bretone famosa. Non si prenota.",
+"zone": "Montparnasse",
+"lista": 1
+},
+{
+"id": "fondus",
+"cat": "cibo",
+"name": "Les Fondus de la Raclette",
+"lat": 48.84106,
+"lng": 2.33,
+"emoji": "🧀",
+"addr": "209 Bd Raspail, 75014",
+"desc": "Raclette e fonduta in stile chalet. Va prenotato.",
+"zone": "Montparnasse",
+"lista": 1
+},
+{
+"id": "antiquaires",
+"cat": "cibo",
+"name": "Les Antiquaires",
+"lat": 48.85866,
+"lng": 2.32881,
+"emoji": "🍽",
+"addr": "13 Rue du Bac, 75007",
+"desc": "Brasserie classica di fronte al Louvre, sull'altra riva: zuppa di cipolle e crêpe Suzette.",
+"zone": "Saint-Germain",
+"lista": 1
+},
+{
+"id": "sales_voleurs",
+"cat": "negozi",
+"name": "Les Sales Voleurs",
+"lat": 48.8393,
+"lng": 2.301,
+"emoji": "👚",
+"addr": "285 Rue de Vaugirard, 75015",
+"desc": "Vintage a prezzo che scende ogni giorno. Lontano dal centro.",
+"zone": "15°",
+"lista": 1
+}
+];
+EXTRA.forEach(function(a){ if(!a.when) a.when = 'Dalla tua lista'; });
+attractions = attractions.concat(EXTRA);
+
 /* ── 8. MARKER ICONE ───────────────────────────────────── */
-function mkIcon(emoji, color){
-  return L.divIcon({
-    className:'', iconSize:[30,30], iconAnchor:[15,28], popupAnchor:[0,-26],
-    html:'<div class="pin" style="width:30px;height:30px;background:'+color+'"><span>'+emoji+'</span></div>'
+function isItin(a){ return !!(a.when && /(Dom|Lun|Mar) \d/.test(a.when)) || a.cat==='hotel' || a.cat==='aeroporto'; }
+function dayOf(a){ var w=a.when||'', d=[]; if(/Dom \d/.test(w)) d.push('d1'); if(/Lun \d/.test(w)) d.push('d2'); if(/Mar \d/.test(w)) d.push('d3'); return d; }
+var DAY_ORDER = {};
+function buildDayOrder(){
+  var DD; try{ DD = DAYS; }catch(e){ return; }
+  if(!DD) return;
+  DD.forEach(function(d){
+    var seen = {}, ids = [];
+    d.rows.forEach(function(r){ [r.p, r.p2].forEach(function(id){ if(id && !seen[id] && attById0(id)){ seen[id]=1; ids.push(id); } }); });
+    DAY_ORDER[d.id] = ids;
   });
+}
+function attById0(id){ for(var i=0;i<attractions.length;i++) if(attractions[i].id===id) return attractions[i]; return null; }
+var FILTER = 'all';
+function numFor(a){ if(FILTER==='all'||FILTER==='lista') return 0; var i = (DAY_ORDER[FILTER]||[]).indexOf(a.id); return i<0 ? 0 : i+1; }
+function mkIconFor(a, sel){
+  var color = CATS[a.cat].color, n = numFor(a), lbl = '<div class="plbl">'+esc(a.name)+'</div>';
+  if(!isItin(a) && !sel){
+    return L.divIcon({className:'', iconSize:[24,24], iconAnchor:[12,12], popupAnchor:[0,-12],
+      html:'<div class="pw mini"><div class="dotpin" style="border-color:'+color+'">'+a.emoji+'</div>'+lbl+'</div>'});
+  }
+  var sz = sel ? 46 : 32;
+  return L.divIcon({className:'', iconSize:[sz,sz], iconAnchor:[sz/2,sz-2], popupAnchor:[0,-sz+4],
+    html:'<div class="pw'+(sel?' isel':'')+'"><div class="pin'+(sel?' sel':'')+'" style="width:'+sz+'px;height:'+sz+'px;background:'+color+'"><span>'+a.emoji+'</span></div>'+
+         (n?'<b class="pnum">'+n+'</b>':'')+lbl+'</div>'});
 }
 var markerById = {};
-function mkIconSel(emoji, color){
-  return L.divIcon({
-    className:'', iconSize:[46,46], iconAnchor:[23,43], popupAnchor:[0,-40],
-    html:'<div class="pin sel" style="width:46px;height:46px;background:'+color+'"><span>'+emoji+'</span></div>'
-  });
-}
 attractions.forEach(function(a){
-  var cat = CATS[a.cat];
-  var mk = L.marker([a.lat,a.lng], {icon:mkIcon(a.emoji, cat.color)})
-   .bindTooltip(a.name, {direction:'top', offset:[0,-24]})
-   .on('click', function(){ showCard(a); })
-   .addTo(catLayers[a.cat]);
+  var mk = L.marker([a.lat,a.lng], {icon:mkIconFor(a), zIndexOffset: isItin(a)?500:0})
+   .bindTooltip(a.name, {direction:'top', offset:[0,isItin(a)?-26:-12]})
+   .on('click', function(){ showCard(a); });
   markerById[a.id] = mk;
 });
 var selectedId = null;
 function setSelected(a){
   if(selectedId && markerById[selectedId]){
-    var prev = attractions.filter(function(x){ return x.id===selectedId; })[0];
-    if(prev) markerById[selectedId].setIcon(mkIcon(prev.emoji, CATS[prev.cat].color));
-    markerById[selectedId].setZIndexOffset(0);
+    var prev = attById0(selectedId);
+    if(prev){ markerById[selectedId].setIcon(mkIconFor(prev)); markerById[selectedId].setZIndexOffset(isItin(prev)?500:0); }
   }
   selectedId = a ? a.id : null;
   if(a && markerById[a.id]){
-    markerById[a.id].setIcon(mkIconSel(a.emoji, CATS[a.cat].color));
-    markerById[a.id].setZIndexOffset(1000);
+    markerById[a.id].setIcon(mkIconFor(a, true));
+    markerById[a.id].setZIndexOffset(2000);
   }
+}
+var dayLine = null;
+var DAY_COL = {d1:'#7B2FBE', d2:'#C2185B', d3:'#1565C0'};
+function passFilter(a){
+  if(FILTER==='all') return true;
+  if(FILTER==='lista') return !isItin(a);
+  return dayOf(a).indexOf(FILTER)>=0 || a.cat==='hotel';
+}
+function refreshMarkers(fit){
+  if(!DAY_ORDER.d1) buildDayOrder();
+  Object.keys(catLayers).forEach(function(k){ catLayers[k].clearLayers(); });
+  var vis = [];
+  attractions.forEach(function(a){
+    var mk = markerById[a.id];
+    mk.setIcon(mkIconFor(a, a.id===selectedId));
+    if(passFilter(a)){ mk.addTo(catLayers[a.cat]); vis.push([a.lat,a.lng]); }
+  });
+  if(dayLine){ map.removeLayer(dayLine); dayLine = null; }
+  if(DAY_ORDER[FILTER]){
+    var pts = DAY_ORDER[FILTER].map(attById0).filter(function(a){ return a.cat!=='aeroporto'; }).map(function(a){ return [a.lat,a.lng]; });
+    dayLine = L.polyline(pts, {color:DAY_COL[FILTER], weight:3, opacity:.75, dashArray:'2,8', lineCap:'round', interactive:false}).addTo(map);
+  }
+  if(fit && vis.length && FILTER!=='all'){
+    var bb = L.latLngBounds(vis);
+    if(FILTER!=='lista'){ var h = attById0('hotel'); bb = L.latLngBounds(DAY_ORDER[FILTER].map(attById0).filter(function(a){ return a.cat!=='aeroporto'; }).map(function(a){ return [a.lat,a.lng]; })); }
+    map.fitBounds(bb.pad(0.08), {maxZoom:15});
+  }
+  if(fit && FILTER==='all') map.setView([48.8640,2.3320], 13);
 }
 Object.keys(CATS).forEach(function(k){
   CATS[k]._active = CATS[k].on;
   if(CATS[k].on) catLayers[k].addTo(map);
 });
+refreshMarkers(false);
+function zoomCls(){
+  var z = map.getZoom(), el = map.getContainer();
+  el.classList.toggle('z-lo', z < 14);
+  el.classList.toggle('z-hi', z >= 16);
+}
+map.on('zoomend', zoomCls); zoomCls();
+var fctl = L.control({position:'topright'});
+fctl.onAdd = function(){
+  var d = L.DomUtil.create('div','dayfilter');
+  L.DomEvent.disableClickPropagation(d);
+  d.innerHTML = [['all','Tutto'],['d1','Dom 20'],['d2','Lun 21'],['d3','Mar 22'],['lista','Dalla lista']].map(function(x){
+    return '<button data-f="'+x[0]+'"'+(x[0]==='all'?' class="on"':'')+'>'+x[1]+'</button>';
+  }).join('');
+  Array.prototype.forEach.call(d.querySelectorAll('button'), function(btn){
+    btn.addEventListener('click', function(){
+      FILTER = btn.getAttribute('data-f');
+      Array.prototype.forEach.call(d.querySelectorAll('button'), function(o){ o.classList.toggle('on', o===btn); });
+      refreshMarkers(true);
+    });
+  });
+  return d;
+};
+fctl.addTo(map);
 
 /* ── 9. HELPER ─────────────────────────────────────────── */
 var isMobile = window.innerWidth <= 768;
@@ -2074,9 +3296,17 @@ function handleStopClick(idx){
   drawWalkingRoute(c.sLat,c.sLng,c.aLat,c.aLng,c.stopName,c.attName,btn);
 }
 window.handleStopClick = handleStopClick;
+function nearestStops(lat, lng){
+  var seen = {}, res = [];
+  allStops.filter(function(s){ return s.layer==='metro' || s.layer==='rer'; }).map(function(s){ return {s:s, d:haversine(lat,lng,s.lat,s.lng)}; })
+    .sort(function(x,y){ return x.d-y.d; })
+    .forEach(function(x){ if(res.length<3 && x.d<1500 && !seen[x.s.line]){ seen[x.s.line]=1; res.push({line:x.s.line, name:x.s.name}); } });
+  return res;
+}
 function renderMetroStops(arr, attLat, attLng, attName){
   routeCtx = [];
-  if(!arr || !arr.length) return '<h4>Come arrivare</h4><div style="font-size:13px;opacity:.8">A piedi dal centro.</div>';
+  if(!arr || !arr.length) arr = nearestStops(attLat, attLng);
+  if(!arr.length) return '<h4>Come arrivare</h4><div style="font-size:13px;opacity:.8">Nessuna fermata vicina sulla mappa: usate Google Maps.</div>';
   var html = '<h4>Come arrivare · tocca una fermata</h4>';
   arr.forEach(function(m){
     var st = findStopCoords(m.line, m.name);
@@ -2311,8 +3541,8 @@ Object.keys(CATS).forEach(function(key){
   catDiv.appendChild(b);
 });
 var transToggleDefs = [
-  {key:'metro', label:'🚇 Metro', on:true},
-  {key:'rer', label:'🚆 RER', on:true},
+  {key:'metro', label:'🚇 Metro', on:false},
+  {key:'rer', label:'🚆 RER', on:false},
   {key:'bus', label:'🚌 Navetta &amp; funicolare', on:false}
 ];
 var transDiv = document.getElementById('transToggles');
@@ -2338,9 +3568,10 @@ document.getElementById('togArr').addEventListener('click', function(){
 /* ── 16. LEGENDA ───────────────────────────────────────── */
 var leg = L.control({position:'bottomleft'});
 leg.onAdd = function(){
-  var d = L.DomUtil.create('div','legend');
+  var d = L.DomUtil.create('div','legend closed');
   L.DomEvent.disableClickPropagation(d);
-  var html = '<b>Categorie</b>';
+  L.DomEvent.disableScrollPropagation(d);
+  var html = '<button class="legbtn">☰ Legenda</button><div class="legbody"><div class="legkey"><div><span class="k1"></span> nel programma</div><div><span class="k2"></span> dalla tua lista</div></div><b>Categorie</b>';
   Object.keys(CATS).forEach(function(k){
     var n = attractions.filter(function(a){ return a.cat===k; }).length;
     if(!n) return;
@@ -2351,7 +3582,8 @@ leg.onAdd = function(){
   [].concat(metroData, rerData, busData).forEach(function(l){
     html += '<div class="tline"><span class="tsw" style="background:'+l.color+'"></span>'+esc(l.id)+'</div>';
   });
-  d.innerHTML = html;
+  d.innerHTML = html + '</div>';
+  d.querySelector('.legbtn').addEventListener('click', function(){ d.classList.toggle('closed'); });
   setTimeout(function(){
     Array.prototype.forEach.call(d.querySelectorAll('.lrow'), function(el){
       el.addEventListener('click', function(){ showCatList(el.getAttribute('data-cat')); });
@@ -2364,15 +3596,16 @@ leg.addTo(map);
 /* ── 17. RIQUADRO INFO ─────────────────────────────────── */
 var fi = L.control({position:'bottomright'});
 fi.onAdd = function(){
-  var d = L.DomUtil.create('div','finfo');
+  var d = L.DomUtil.create('div','finfo closed');
   L.DomEvent.disableClickPropagation(d);
-  d.innerHTML =
+  d.innerHTML = '<button class="legbtn">✈️ Il viaggio</button><div class="legbody">'+
     '🛫 <b>20/12</b> Fiumicino 08:00 → Beauvais 11:05<br>'+
-    '🏨 <b>Exe Panorama</b> · 9 Rue des Messageries · 13:00<br>'+
-    '⛸ <b>Dom</b> Grand Palais 17:55 → luci e Torre<br>'+
-    '🖼 <b>Lun</b> Louvre 10:30 · Panthéon 16:45<br>'+
-    '🎷 <b>Lun</b> Chartier 20:00 → Caveau 23:00<br>'+
-    '🚌 <b>22/12</b> navetta 13:30 · volo 17:05';
+    '🏨 <b>Exe Panorama</b> · 9 Rue des Messageries<br>'+
+    '🖼 <b>Dom</b> Orsay 14:30 · Louvre 16:30<br>'+
+    '🎭 <b>Lun</b> Orangerie 12:00 · Opéra 13:00<br>'+
+    '🥩 <b>Lun</b> Atelier Bastille 20:15 → Caveau 23:00<br>'+
+    '🚌 <b>22/12</b> navetta 13:00 · volo 17:05</div>';
+  d.querySelector('.legbtn').addEventListener('click', function(){ d.classList.toggle('closed'); });
   return d;
 };
 fi.addTo(map);
@@ -2470,28 +3703,25 @@ renderBudget();
 
 /* ── 20. SCHEDE (tabs) ─────────────────────────────────── */
 const DAYS = [
- {id:'d1', date:'DOMENICA 20 DICEMBRE', title:'Montmartre, Petit Palais, luci e Torre Eiffel di sera',
-  facts:[['Direzione','nord → centro → Senna'],['Tramonto','~17:00'],['Sera','Bouillon Pigalle + mercatino']],
-  warn:['Due orari da non mancare: Grolet chiude alle 18 e al Petit Palais si entra entro le 17:30.'],
+ {id:'d1', date:'DOMENICA 20 DICEMBRE', title:'Amonē, Orsay, Louvre, luci e Torre Eiffel di sera',
+  facts:[['Orsay','14:30'],['Louvre','16:30'],['Sera','Bouillon Pigalle + mercatino']],
+  warn:['Orari fissi: Orsay alle 14:30 e Louvre alle 16:30 (prenotati). Grolet chiude alle 18.','Amonē è stretto: cordon bleu da asporto. Se il volo è in ritardo, saltatelo e andate dritti all\'Orsay.'],
   rows:[
   {t:'08:00',k:'fly',title:'Volo Fiumicino → Paris-Beauvais',note:'Arrivo alle 11:05. Carta d\'imbarco sul telefono.'},
   {t:'11:05',k:'fly',title:'Atterraggio a Beauvais',note:'Uscite e seguite le indicazioni per la navetta Aérobus.'},
   {t:'11:30',k:'move',title:'Navetta Aérobus A01 → Porte Maillot',note:'Parte ogni 15–30 minuti, circa 1h15–1h30 di viaggio.',p:'beauvais',q:'Aéroport Paris-Beauvais'},
   {t:'12:50',k:'move',title:'RER E · Neuilly–Porte Maillot → Magenta',note:'Circa 15 minuti, poi 5–8 minuti a piedi fino all\'hotel.',p:'porte_maillot',q:'Neuilly-Porte Maillot RER E'},
   {t:'13:30',k:'stay',title:'Hotel Exe Panorama',note:'Check-in anticipato. Se la camera non è pronta, lasciate le valigie in reception.',p:'hotel',q:'Exe Panorama, 9 Rue des Messageries'},
-  {t:'14:00',k:'move',title:'Metro 4 → Barbès, metro 2 → Anvers',note:'Da Gare de l\'Est o Château d\'Eau. Poi 5 minuti a piedi.'},
-  {t:'14:15',k:'eat',must:1,title:'Amonē · cordon bleu al volo',note:'13 Rue Chappe, proprio sotto il Sacré-Cœur.',p:'amone',q:'Amonē 13 Rue Chappe'},
-  {t:'14:50',k:'see',must:1,title:'Montmartre · Sacré-Cœur',note:'Il panorama su Parigi dalla scalinata.',p:'sacre_coeur',q:'Sacré-Cœur'},
-  {t:'15:15',k:'see',title:'Place du Tertre',note:'La piazza dei pittori, a 3 minuti.',p:'tertre',q:'Place du Tertre'},
-  {t:'15:30',k:'see',title:'La Maison Rose + Rue de l\'Abreuvoir',note:'Le foto classiche di Montmartre.',p:'maison_rose',q:'La Maison Rose Montmartre'},
-  {t:'15:45',k:'see',title:'Moulin de la Galette',note:'In cima a Rue Lepic.',p:'galette',q:'Moulin de la Galette'},
-  {t:'16:00',k:'see',title:'Le Mur des Je t\'aime',note:'Square Jehan-Rictus, Place des Abbesses.',p:'jetaime',q:'Le Mur des Je t\'aime'},
-  {t:'16:15',k:'see',title:'Rue Lepic + Moulin Rouge',note:'Scendendo passate davanti al Café des 2 Moulins (il bar di Amélie) e arrivate al Moulin Rouge per la foto.',p:'moulin_rouge',q:'Moulin Rouge'},
-  {t:'16:30',k:'move',title:'Metro 12 · Pigalle → Madeleine',note:'Da Pigalle, circa 10 minuti.'},
-  {t:'16:50',k:'eat',must:1,title:'Cédric Grolet Opéra · merenda',note:'35 Avenue de l\'Opéra. Chiude alle 18 e i pezzi più famosi possono finire.',see:'In fondo all\'avenue c\'è l\'Opéra Garnier: domani ci entrate.',p:'grolet',q:'Cédric Grolet Opéra'},
-  {t:'17:05',k:'move',title:'A piedi verso il Petit Palais',note:'Circa 20 minuti.',see:'Rue Royale e la Madeleine, Place de la Concorde con l\'obelisco, il Pont Alexandre III.'},
-  {t:'17:20',k:'see',must:1,title:'Petit Palais',note:'Gratis. Chiude alle 18: entrate entro le 17:30. Galleria con i soffitti dipinti e giardino interno.',p:'petit_palais',q:'Petit Palais'},
-  {t:'17:55',k:'fun',title:'Grand Palais des Glaces',note:'Proprio di fronte. Sessione 14–19, 32 €: pattinate fino alle 19 sotto la cupola di vetro.',p:'grand_palais',q:'Grand Palais'},
+  {t:'13:35',k:'move',title:'Metro 4 → Barbès, metro 2 → Anvers',note:'Da Gare de l\'Est o Château d\'Eau. Poi 5 minuti a piedi.'},
+  {t:'13:45',k:'eat',must:1,title:'Amonē · cordon bleu al volo',note:'13 Rue Chappe, sotto il Sacré-Cœur. Fatevelo dare da asporto: avete 20 minuti.',p:'amone',q:'Amonē 13 Rue Chappe'},
+  {t:'14:05',k:'move',title:'Metro 2 · Anvers → Pigalle, metro 12 → Solférino',note:'Circa 20 minuti, poi 5 minuti a piedi fino all\'Orsay.'},
+  {t:'14:30',k:'see',must:1,title:'Musée d\'Orsay',note:'Prenotato alle 14:30. Impressionisti al 5° piano, Van Gogh e il grande orologio per la foto controluce.',p:'orsay',q:'Musée d\'Orsay'},
+  {t:'15:45',k:'move',title:'A piedi sul Pont Royal fino ad Avenue de l\'Opéra',note:'Circa 20 minuti.',see:'Dal ponte: Louvre da una parte, Torre Eiffel in fondo alla Senna.'},
+  {t:'16:05',k:'eat',must:1,title:'Cédric Grolet Opéra · merenda',note:'35 Avenue de l\'Opéra. Chiude alle 18 e i pezzi più famosi possono finire.',see:'In fondo all\'avenue c\'è l\'Opéra Garnier: domani ci entrate.',p:'grolet',q:'Cédric Grolet Opéra'},
+  {t:'16:20',k:'move',title:'A piedi fino alla Piramide',note:'5–10 minuti.'},
+  {t:'16:30',k:'see',must:1,title:'Louvre',note:'Prenotato alle 16:30, chiude alle 18. Puntate dritto su Gioconda e Nike di Samotracia (ala Denon), poi Venere di Milo.',see:'Foto alla Piramide entrando.',p:'louvre',q:'Musée du Louvre'},
+  {t:'17:50',k:'move',title:'Metro 1 · Palais Royal → Champs-Élysées–Clemenceau',note:'Circa 10 minuti.'},
+  {t:'18:05',k:'fun',title:'Grand Palais des Glaces',note:'Sessione 14–19, 32 €: pattinate fino alle 19 sotto la cupola di vetro.',p:'grand_palais',q:'Grand Palais'},
   {t:'19:00',k:'see',must:1,title:'Luci degli Champs-Élysées',note:'Risalite l\'avenue a piedi verso l\'Arco, circa 25 minuti.',p:'champs',q:'Avenue des Champs-Élysées'},
   {t:'19:30',k:'see',must:1,title:'Arc de Triomphe · esterno',note:'Foto dal centro dell\'avenue o dal sottopassaggio.',p:'arco',q:'Arc de Triomphe'},
   {t:'19:45',k:'move',title:'Metro 6 · Étoile → Bir-Hakeim',note:'Circa 10 minuti.',see:'La tratta è sopraelevata: attraversando la Senna vedete la Torre Eiffel illuminata.',q:'Charles de Gaulle-Étoile'},
@@ -2499,61 +3729,72 @@ const DAYS = [
   {t:'20:40',k:'move',title:'Metro 6 → Étoile, metro 2 → Pigalle',note:'Circa 25 minuti.',p:'trocadero',q:'Trocadéro metro'},
   {t:'21:00',k:'eat',must:1,title:'Cena al Bouillon Pigalle',note:'Non si prenota: fila, che di solito scorre veloce.',p:'bouillon_pigalle',q:'Bouillon Pigalle'},
   {t:'22:10',k:'move',title:'Metro 12 · Pigalle → Concorde',note:'Diretta, circa 10 minuti.',see:'Place de la Concorde illuminata, con l\'obelisco.'},
-  {t:'22:20',k:'see',title:'Mercatino di Natale delle Tuileries',note:'Aperto fino alle 23:45. Vin chaud, churros o una crêpe come dolce.',p:'tuileries',q:'Jardin des Tuileries'},
+  {t:'22:20',k:'see',title:'Mercatino di Natale delle Tuileries',opt:1,note:'Aperto fino alle 23:45. Vin chaud, churros o una crêpe come dolce.',see:'💡 Se siete distrutti dal viaggio, tornate in hotel dopo il Bouillon: il mercatino lo vedete lunedì uscendo dall\'Orangerie, che è nello stesso giardino.',p:'tuileries',q:'Jardin des Tuileries'},
   {t:'23:20',k:'move',title:'Rientro · metro 7 Palais Royal → Poissonnière',note:'Diretta, circa 10 minuti.',see:'Uscendo dalle Tuileries vedete la Piramide del Louvre illuminata.',q:'Palais Royal - Musée du Louvre metro'}
  ]},
- {id:'d2', date:'LUNEDÌ 21 DICEMBRE', title:'Louvre, Orangerie, Opéra, Panthéon, Quartiere Latino e jazz',
-  facts:[['Uscita','9:30'],['Punto stretto','Galeries → Panthéon entro le 17:15'],['Sera','Chartier + Caveau']],
-  warn:['Il Petit Palais e l\'Orsay sono chiusi oggi, Grolet e il Fred del Marais anche: per questo stanno negli altri giorni.','Uscite dalle Galeries Lafayette entro le 16:15, altrimenti rischiate di non entrare al Panthéon.'],
+ {id:'d2', date:'LUNEDÌ 21 DICEMBRE', title:'Montmartre, Orangerie, Opéra, Panthéon, Quartiere Latino e jazz',
+  facts:[['Uscita','9:30'],['Opéra','13:00 (fino alle 13:30)'],['Sera','Atelier + Caveau']],
+  warn:['Orari fissi: Opéra alle 13:00 (prenotata, si entra fino alle 13:30) e Panthéon entro le 17:15.','Uscite dalle Galeries Lafayette verso le 16:00: al Panthéon il biglietto gratis si fa alla cassa e potrebbe esserci un po\' di fila.'],
   rows:[
-  {t:'09:30',k:'move',title:'Uscita dall\'hotel'},
-  {t:'09:45',k:'eat',title:'Colazione · Boulangerie du Sentier oppure Au Petit Versailles',note:'Sentier (47 Rue du Caire): 12 minuti a piedi, poi 20 a piedi fino al Louvre passando da Rue Montorgueil e Saint-Eustache. Au Petit Versailles (27 Rue François Miron): metro 4 + metro 1 fino a Saint-Paul, boulangerie Belle Époque, poi metro 1 fino al Louvre.',p:'sentier',q:'Boulangerie du Sentier 47 Rue du Caire',p2:'petit_versailles',alt:['Au Petit Versailles ↗','Au Petit Versailles du Marais 27 Rue François Miron']},
-  {t:'10:30',k:'see',must:1,title:'Louvre',note:'Gioconda, Nike di Samotracia, Venere di Milo, appartamenti di Napoleone III. Foto alla Piramide entrando.',p:'louvre',q:'Musée du Louvre'},
-  {t:'12:15',k:'move',title:'A piedi nel giardino delle Tuileries',note:'Circa 10 minuti. Il mercatino l\'avete già visto ieri sera.'},
-  {t:'12:25',k:'see',must:1,title:'Musée de l\'Orangerie',note:'Le Ninfee di Monet nelle due sale ovali.',see:'Uscendo c\'è Place de la Concorde.',p:'orangerie',q:'Musée de l\'Orangerie'},
-  {t:'13:10',k:'move',title:'Metro 8 · Concorde → Bonne Nouvelle',note:'Poi 7 minuti a piedi.'},
-  {t:'13:30',k:'eat',must:1,title:'Pranzo all\'Atelier Entrecôte & Volaille',note:'128 Rue Réaumur. Prenotato per le 13:30.',p:'atelier',q:'L\'Atelier Entrecôte 128 Rue Réaumur'},
-  {t:'14:30',k:'move',title:'A piedi sui Grands Boulevards',note:'Circa 20 minuti fino all\'Opéra.'},
-  {t:'14:50',k:'see',title:'Opéra Garnier · interno',note:'Grande Scalone, Grand Foyer dorato e, se è aperta, la sala con il soffitto di Chagall. Ultimo ingresso alle 16.',p:'garnier',q:'Opéra Garnier'},
-  {t:'15:35',k:'shop',must:1,title:'Galeries Lafayette',note:'L\'albero di Natale sotto la cupola e la terrazza panoramica gratuita all\'ultimo piano. Uscite entro le 16:15.',see:'Dalla terrazza: tetti di Parigi, Opéra e Torre Eiffel di giorno.',p:'lafayette',q:'Galeries Lafayette Haussmann'},
-  {t:'16:15',k:'move',title:'RER A · Auber → Châtelet, RER B → Luxembourg',note:'Poi 5 minuti a piedi.',q:'Auber RER'},
-  {t:'16:45',k:'see',must:1,title:'Panthéon',note:'Ultimo ingresso alle 17:15. Pendolo di Foucault e cripta con Victor Hugo, Voltaire e Marie Curie.',see:'Uscendo, a sinistra, Saint-Étienne-du-Mont: la chiesa di Midnight in Paris.',p:'pantheon',q:'Panthéon'},
+  {t:'09:30',k:'move',title:'Metro 4 → Barbès, metro 2 → Anvers',note:'Da Gare de l\'Est o Château d\'Eau.'},
+  {t:'09:45',k:'move',title:'Salita al Sacré-Cœur',note:'A piedi dalla scalinata o con la funicolare (vale il biglietto della metro). Dopo è tutto in discesa.'},
+  {t:'10:00',k:'see',must:1,title:'Montmartre · Sacré-Cœur',note:'Il panorama su Parigi dalla scalinata. A quest\'ora c\'è ancora poca gente.',p:'sacre_coeur',q:'Sacré-Cœur'},
+  {t:'10:25',k:'see',title:'Place du Tertre',note:'La piazza dei pittori, a 3 minuti.',p:'tertre',q:'Place du Tertre'},
+  {t:'10:40',k:'see',title:'La Maison Rose + Rue de l\'Abreuvoir',note:'Le foto classiche di Montmartre.',p:'maison_rose',q:'La Maison Rose Montmartre'},
+  {t:'10:50',k:'see',title:'Moulin de la Galette',note:'In cima a Rue Lepic: da qui si scende.',p:'galette',q:'Moulin de la Galette'},
+  {t:'11:00',k:'eat',must:1,title:'Colazione da Alexine',note:'40 Rue Lepic, boulangerie storica di Montmartre, premiata per la baguette. Da asporto. Per sedervi: Boris Lumé, 28 Rue Lepic.',p:'alexine',q:'Boulangerie Alexine 40 Rue Lepic'},
+  {t:'11:20',k:'see',title:'Le Mur des Je t\'aime',note:'Square Jehan-Rictus, Place des Abbesses. ⚠️ Da marzo 2026 il muro è transennato per sicurezza: probabilmente lo vedrete solo da dietro le barriere. Passateci lo stesso, è sulla strada, e la piazza delle Abbesses merita.',p:'jetaime',q:'Le Mur des Je t\'aime'},
+  {t:'11:30',k:'see',title:'Rue Lepic + Moulin Rouge',note:'Passate davanti al Café des 2 Moulins (il bar di Amélie) e arrivate al Moulin Rouge per la foto.',p:'moulin_rouge',q:'Moulin Rouge'},
+  {t:'11:40',k:'move',title:'Metro 12 · Pigalle → Concorde',note:'Pigalle è a 5 minuti a piedi dal Moulin Rouge. Diretta, circa 10 minuti.'},
+  {t:'12:00',k:'see',must:1,title:'Musée de l\'Orangerie',note:'Biglietto Airbnb valido dalle 11:30 alle 15:30. Le Ninfee di Monet nelle due sale ovali.',see:'L\'Orangerie è dentro le Tuileries: uscendo vedete il mercatino di giorno.',p:'orangerie',q:'Musée de l\'Orangerie'},
+  {t:'12:45',k:'move',title:'Metro 8 · Concorde → Opéra',note:'3 fermate.'},
+  {t:'13:00',k:'see',must:1,title:'Opéra Garnier · interno',note:'Prenotata alle 13:00, si entra fino alle 13:30. Grande Scalone, Grand Foyer dorato e, se è aperta, la sala con il soffitto di Chagall.',p:'garnier',q:'Opéra Garnier'},
+  {t:'14:15',k:'move',title:'A piedi fino al Bouillon Chartier',note:'Circa 10 minuti.'},
+  {t:'14:30',k:'eat',must:1,title:'Pranzo al Bouillon Chartier',note:'7 Rue du Faubourg Montmartre, salone storico del 1896. Non si prenota, ma a metà pomeriggio la fila è più corta. Servizio continuato.',p:'chartier',q:'Bouillon Chartier Grands Boulevards'},
+  {t:'15:30',k:'move',title:'A piedi fino alle Galeries Lafayette',note:'Circa 10 minuti lungo Boulevard Haussmann.'},
+  {t:'15:40',k:'shop',must:1,title:'Galeries Lafayette',note:'L\'albero di Natale sotto la cupola e la terrazza panoramica gratuita all\'ultimo piano. Uscite verso le 16:00.',see:'Dalla terrazza: tetti di Parigi, Opéra e Torre Eiffel di giorno.',p:'lafayette',q:'Galeries Lafayette Haussmann'},
+  {t:'16:00',k:'move',title:'RER A · Auber → Châtelet, RER B → Luxembourg',note:'Poi 5 minuti a piedi.',q:'Auber RER'},
+  {t:'16:30',k:'see',must:1,title:'Panthéon',note:'Niente prenotazione: alla cassa con la carta d\'identità chiedete il biglietto "gratuit 18-25 ans UE". Ultimo ingresso alle 17:15. Pendolo di Foucault e cripta con Victor Hugo, Voltaire e Marie Curie.',see:'💡 Se non vi fanno entrare: accanto c\'è Saint-Étienne-du-Mont, la chiesa di Midnight in Paris, gratis. Poi proseguite come previsto.',p:'pantheon',q:'Panthéon'},
   {t:'17:35',k:'eat',title:'Crêpe da Au P\'tit Grec',note:'68 Rue Mouffetard, 5 minuti passando per Place de la Contrescarpe. Crêpe enormi da asporto.',p:'ptit_grec',q:'Au P\'tit Grec 68 Rue Mouffetard'},
   {t:'18:00',k:'see',must:1,title:'Notre-Dame · esterno',note:'15–20 minuti a piedi. Foto alla facciata dal sagrato.',see:'Dal Pont au Double il fianco della cattedrale con la guglia nuova.',p:'notre_dame',q:'Notre-Dame de Paris'},
   {t:'18:20',k:'shop',must:1,title:'Shakespeare and Company',note:'Di fronte a Notre-Dame, sulla riva sinistra.',see:'Foto davanti alla libreria con Notre-Dame sullo sfondo.',p:'shakespeare',q:'Shakespeare and Company'},
-  {t:'19:00',k:'shop',must:1,title:'Be Nina · vintage market',note:'Circa 20 minuti in metro. Chiude alle 20.',q:'Be Nina vintage'},
-  {t:'20:00',k:'eat',title:'Cena al Bouillon Chartier',note:'7 Rue du Faubourg Montmartre, salone storico del 1896. Non si prenota: fila. È a 10 minuti dall\'hotel.',p:'chartier',q:'Bouillon Chartier Grands Boulevards'},
-  {t:'21:30',k:'stay',opt:1,title:'Riposo in hotel',note:'Un\'ora per cambiarsi prima del jazz.'},
+  {t:'19:00',k:'shop',must:1,title:'Be Nina · vintage market',note:'110 Rue du Faubourg du Temple, circa 20 minuti in metro. Chiude alle 20: uscite verso le 19:50 per la cena a Bastille.',p:'be_nina',q:'Be Nina 110 Rue du Faubourg du Temple'},
+  {t:'20:15',k:'eat',must:1,title:'Cena all\'Atelier Entrecôte & Volaille · Bastille',note:'21 Boulevard Beaumarchais (4° arr.), metro Bastille. Tavolo alle 20:15 su TheFork. Entrecôte con la salsa e le frites, servite in due giri.',p:'atelier',q:'L\'Atelier Entrecôte Volaille 21 Boulevard Beaumarchais'},
+  {t:'21:30',k:'stay',opt:1,title:'Riposo in hotel',note:'Metro 5 diretta Bastille → Gare de l\'Est, circa 12 minuti. Un\'ora per cambiarsi prima del jazz.',see:'💡 Se non volete ripassare dall\'hotel: da Bastille al Caveau sono circa 25 minuti a piedi lungo la Senna (Île Saint-Louis), oppure metro 1 fino a Châtelet e 8 minuti a piedi.'},
   {t:'22:45',k:'move',title:'Metro 4 · Château d\'Eau → Saint-Michel',note:'Circa 12 minuti.'},
   {t:'23:00',k:'night',title:'Jazz al Caveau de la Huchette',note:'5 Rue de la Huchette, set delle 23:00. Non si prenota; studenti under 25 10 € con il libretto.',p:'caveau',q:'Caveau de la Huchette'},
   {t:'00:30',k:'move',title:'Rientro in hotel',note:'Ultima metro verso l\'1:00. Dopo: Noctilien o taxi/Uber, circa 10 minuti.'}
  ]},
- {id:'d3', date:'MARTEDÌ 22 DICEMBRE', title:'Marais, Orsay e partenza',
-  facts:[['Uscita','9:30 con check-out'],['Navetta','13:30 da Porte Maillot'],['Volo','17:05 da Beauvais']],
-  warn:['Il Louvre e l\'Orangerie sono chiusi oggi. La navetta delle 13:30 non si sposta: se siete in ritardo, accorciate l\'Orsay.'],
+ {id:'d3', date:'MARTEDÌ 22 DICEMBRE', title:'Marais, Petit Palais, Torre Eiffel di giorno e partenza',
+  facts:[['Uscita','9:30 con check-out'],['Navetta','13:00 da Porte Maillot'],['Volo','17:05 da Beauvais']],
+  warn:['La navetta delle 13:00 non si sposta: alle 11:40 lasciate il Trocadéro e alle 12:15 siete in hotel per le valigie. Se siete in ritardo, accorciate il Petit Palais.'],
   rows:[
-  {t:'09:30',k:'stay',title:'Check-out + valigie in reception',note:'Chiedete di tenerle fino alle 12:45.'},
-  {t:'09:35',k:'eat',title:'Colazione · Mamiche oppure Du Pain et des Idées',note:'Mamiche (32 Rue du Château d\'Eau) è a 5 minuti: poi metro 4 + metro 1 fino a Hôtel de Ville. Du Pain et des Idées (34 Rue Yves Toudic) è a 10 minuti, da provare l\'escargot pistache-chocolat: poi metro 11 diretta da République a Hôtel de Ville. Controllate l\'orario.',see:'Vicino a Du Pain et des Idées c\'è il Canal Saint-Martin.',p:'mamiche',q:'Mamiche 32 Rue du Château d\'Eau',p2:'pain_idees',alt:['Du Pain et des Idées ↗','Du Pain et des Idées 34 Rue Yves Toudic']},
-  {t:'10:20',k:'eat',must:1,title:'Pangocciolo da Aux Merveilleux de Fred',note:'24 Rue du Pont Louis-Philippe, Marais. Tenetelo come dolce per il pranzo.',p:'fred',q:'Aux Merveilleux de Fred 24 Rue du Pont Louis-Philippe'},
-  {t:'10:25',k:'move',title:'Metro 1 · Hôtel de Ville → Concorde',note:'Poi a piedi sulla Passerelle Senghor.',see:'Dalla passerella la Torre Eiffel di giorno, con il Louvre alle spalle.'},
-  {t:'10:45',k:'see',must:1,title:'Musée d\'Orsay',note:'Impressionisti al 5° piano, Van Gogh e il grande orologio per la foto controluce.',p:'orsay',q:'Musée d\'Orsay'},
-  {t:'12:00',k:'eat',title:'Pranzo · Le Petit Vendôme oppure La Crêperie Française',note:'Petit Vendôme (8 Rue des Capucines), consigliato: 20 minuti a piedi per le Tuileries e Place Vendôme, jambon-beurre da asporto, poi alle 12:35 metro 7 da Opéra a Poissonnière. Crêperie Française (Rue de Ponthieu): 25 minuti a piedi sul Pont Alexandre III, poi alle 12:35 metro 9 da Franklin D. Roosevelt a Bonne Nouvelle; meno margine. Il pangocciolo come dolce.',p:'petit_vendome',q:'Le Petit Vendôme 8 Rue des Capucines',p2:'creperie',alt:['Crêperie Française ↗','La Crêperie Française Rue de Ponthieu']},
-  {t:'12:45',k:'stay',title:'Ritiro valigie in hotel'},
-  {t:'13:00',k:'move',title:'RER E · Magenta → Neuilly–Porte Maillot',note:'Circa 15 minuti.',q:'Magenta RER E'},
-  {t:'13:30',k:'move',title:'Navetta Aérobus A01 → Beauvais',note:'22-24 Bd Pershing. Arrivo verso le 15:00, con 2 ore prima del volo.',p:'porte_maillot',q:'22 Boulevard Pershing'},
+  {t:'09:30',k:'stay',title:'Check-out + valigie in reception',note:'Chiedete di tenerle fino alle 12:15.'},
+  {t:'09:35',k:'eat',title:'Colazione da Mamiche',note:'32 Rue du Château d\'Eau, a 5 minuti dall\'hotel.',p:'mamiche',q:'Mamiche 32 Rue du Château d\'Eau'},
+  {t:'10:00',k:'move',title:'Metro 4 + metro 1 → Hôtel de Ville',note:'Circa 15 minuti.'},
+  {t:'10:20',k:'eat',must:1,title:'Pangocciolo da Aux Merveilleux de Fred',note:'24 Rue du Pont Louis-Philippe, Marais. Tenetelo per il Trocadéro.',p:'fred',q:'Aux Merveilleux de Fred 24 Rue du Pont Louis-Philippe'},
+  {t:'10:25',k:'move',title:'Metro 1 · Hôtel de Ville → Champs-Élysées–Clemenceau',note:'Diretta, circa 10 minuti.'},
+  {t:'10:40',k:'see',must:1,title:'Petit Palais',note:'Gratis, 25 minuti. Galleria con i soffitti dipinti e giardino interno.',p:'petit_palais',q:'Petit Palais'},
+  {t:'11:05',k:'move',title:'Metro 9 · Franklin D. Roosevelt → Trocadéro',note:'Circa 8 minuti.'},
+  {t:'11:15',k:'see',must:1,title:'Torre Eiffel di giorno dal Trocadéro',note:'La vista frontale classica dalla spianata del Palais de Chaillot. Il pangocciolo come spuntino. Alle 11:40 ripartite.',p:'trocadero',q:'Trocadéro'},
+  {t:'11:40',k:'move',title:'Metro 9 · Trocadéro → Havre-Caumartin',note:'Circa 15 minuti, poi 5 a piedi.'},
+  {t:'11:55',k:'eat',title:'Sandwich da asporto da Le Petit Vendôme',note:'8 Rue des Capucines: jambon-beurre da mangiare in RER o in navetta.',p:'petit_vendome',q:'Le Petit Vendôme 8 Rue des Capucines'},
+  {t:'12:05',k:'move',title:'Metro 7 · Opéra → Poissonnière',note:'Diretta, circa 8 minuti.'},
+  {t:'12:15',k:'stay',title:'Ritiro valigie in hotel'},
+  {t:'12:30',k:'move',title:'RER E · Magenta → Neuilly–Porte Maillot',note:'Circa 15 minuti, poi 5 a piedi fino a Bd Pershing.',q:'Magenta RER E'},
+  {t:'13:00',k:'move',title:'Navetta Aérobus A01 → Beauvais',note:'22-24 Bd Pershing. Arrivo verso le 14:15–14:30, con più di 2 ore e mezza prima del volo.',p:'porte_maillot',q:'22 Boulevard Pershing'},
   {t:'17:05',k:'fly',title:'Volo Beauvais → Fiumicino',note:'Arrivo alle 19:10.'}
  ]}
 ];
 const TODO = [
- ['Grand Palais des Glaces · dom 20, sessione 14–19','32 € a testa, solo online. Si esaurisce per prima.'],
- ['Louvre · lun 21, ore 10:30','Biglietto a orario obbligatorio, anche se gratis.'],
- ['Orangerie · lun 21, ore 12:15–12:30','Biglietto a orario.'],
- ['Atelier Entrecôte · lun 21, ore 13:30','Prenotazione del tavolo.'],
- ['Opéra Garnier · lun 21, ore 14:45–15:00','Visita libera.'],
- ['Panthéon · lun 21, ore 16:45','Consigliata, per evitare la fila.'],
- ['Musée d\'Orsay · mar 22, ore 10:45','Biglietto a orario.'],
- ['Navetta Aérobus andata e ritorno','Online, A/R 29,90 €. Ritorno con la corsa delle 13:30.'],
- ['Email all\'Exe Panorama','Conferma del check-in alle 13:00 e deposito valigie martedì.'],
+ ['✅ Louvre · dom 20, ore 16:30','Preso, gratis.'],
+ ['✅ Musée d\'Orsay · dom 20, ore 14:30','Preso.'],
+ ['✅ Orangerie · lun 21, fascia 11:30–15:30','Preso su Airbnb, 26 €. Cancellazione gratuita fino al 20/12 alle 11:30: se sul sito ufficiale si libera un biglietto gratis, prendetelo e annullate.'],
+ ['✅ Opéra Garnier · lun 21, ore 13:00','Preso. Si entra fino alle 13:30.'],
+ ['Grand Palais des Glaces · dom 20, sessione 14–19','32 € a testa, solo online.'],
+ ['✅ Atelier Entrecôte Bastille · lun 21, ore 20:15 (cena)','Preso su TheFork, sede 21 Bd Beaumarchais (metro Bastille).'],
+ ['Navetta Aérobus andata e ritorno','Online, A/R 29,90 €. Ritorno con la corsa delle 13:00 da Porte Maillot.'],
+ ['Email all\'Exe Panorama','Check-in verso le 13:30 e deposito valigie martedì fino alle 12:15.'],
  ['Check-in online dei voli','E carte d\'imbarco sul telefono di tutti e due.']
 ];
 const PACK = [
@@ -3091,9 +4332,9 @@ var WX_TXT = {0:'sereno',1:'poco nuvoloso',2:'nuvoloso a tratti',3:'coperto',45:
   66:'pioggia gelata',67:'pioggia gelata',71:'neve debole',73:'neve',75:'neve forte',77:'nevischio',
   80:'rovesci',81:'rovesci',82:'rovesci forti',85:'rovesci di neve',86:'rovesci di neve',95:'temporale',96:'temporale con grandine',99:'temporale con grandine'};
 var WX_DAYS = [
-  {d:'2026-12-20', label:'Domenica 20', note:'Montmartre, pattinaggio e luci la sera'},
-  {d:'2026-12-21', label:'Lunedì 21', note:'Louvre, Panthéon e jazz di notte'},
-  {d:'2026-12-22', label:'Martedì 22', note:'Orsay e navetta delle 13:30'}
+  {d:'2026-12-20', label:'Domenica 20', note:'Orsay, Louvre, pattinaggio e luci la sera'},
+  {d:'2026-12-21', label:'Lunedì 21', note:'Montmartre, Panthéon e jazz di notte'},
+  {d:'2026-12-22', label:'Martedì 22', note:'Petit Palais, Trocadéro e navetta delle 13:00'}
 ];
 function wxCacheGet(){ try{ return JSON.parse(localStorage.getItem('parigiWx')||'null'); }catch(e){ return null; } }
 function wxCacheSet(v){ try{ localStorage.setItem('parigiWx', JSON.stringify({t:Date.now(), data:v})); }catch(e){} }
