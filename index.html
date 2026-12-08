@@ -1384,17 +1384,18 @@ form.add input,form.add select{font-family:inherit;font-size:16px;color:var(--in
 </section></div></main>
 <script>
 /* ── 0. CACHE MAPPE OFFLINE (IndexedDB) ────────────────── */
-var TILE_URL = 'https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png';
+var TILE_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}';
 var idb = null, idbReady = (function(){
   return new Promise(function(res){
     try{
-      var rq = indexedDB.open('parigiTiles2', 1);
+      var rq = indexedDB.open('parigiTiles3', 1);
       rq.onupgradeneeded = function(){ rq.result.createObjectStore('tiles'); };
       rq.onsuccess = function(){ idb = rq.result; res(true); };
       rq.onerror = function(){ res(false); };
     }catch(e){ res(false); }
   });
 })();
+try{ indexedDB.deleteDatabase('parigiTiles2'); indexedDB.deleteDatabase('parigiTiles'); }catch(e){}
 function tileKey(z,x,y){ return z+'/'+x+'/'+y; }
 function idbGet(key){
   return idbReady.then(function(){
@@ -1458,7 +1459,7 @@ var CachedTiles = L.TileLayer.extend({
     return img;
   }
 });
-var baseTile = new CachedTiles(TILE_URL, {maxZoom:19, attribution:'&copy; OpenStreetMap &copy; CARTO · offline in cache'});
+var baseTile = new CachedTiles(TILE_URL, {maxZoom:19, attribution:'Mappa &copy; Esri, HERE, Garmin, OpenStreetMap · offline in cache'});
 baseTile.addTo(map);
 /* sfondo semplificato se i riquadri della mappa non arrivano (es. anteprima in Claude) */
 var vecBase = L.layerGroup(), vecOn = false, tileErr = 0, tileOk = 0;
