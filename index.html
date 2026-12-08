@@ -1028,6 +1028,10 @@ form.add2{display:grid;gap:10px}
 .seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(26,26,46,.12)}
 .av{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:11px;font-weight:800}
 .av.l{background:#1565C0}.av.i{background:#C2185B}
+.paribtn{display:block;width:100%;margin:-5px 0 13px;padding:12px;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(135deg,#2e7d32,#43a047);box-shadow:0 2px 6px rgba(46,125,50,.3);cursor:pointer}
+.paribtn.arm{background:linear-gradient(135deg,#ef6c00,#f9a825)}
+.paribtn[hidden]{display:none}
+.rimrow td{background:#f1f8f2}
 .pcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 13px}
 .pcard{background:#fff;border-radius:12px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.08);border-top:4px solid #1565C0}
 .pcard.i{border-top-color:#C2185B}
@@ -1241,6 +1245,7 @@ form.add2{display:grid;gap:10px}
     <div class="stat"><span class="k">A testa</span><span class="v" id="sEach">0 €</span></div>
   </div>
   <p class="saldo" id="saldo">Nessuna spesa ancora pagata.</p>
+  <button type="button" class="paribtn" id="bPari" hidden>🤝 In pari · debiti saldati</button>
   <p class="sync off" id="bSync">📱 Solo su questo telefono</p>
   <div class="pcards" id="pCards"></div>
   <div class="box addcard">
@@ -1351,7 +1356,7 @@ form.add2{display:grid;gap:10px}
     <div class="box">
       <h3>Domenica · luci e Torre</h3>
       <ul>
-        <li>Pattinaggio al Grand Palais des Glaces (sessione 14–19, 32 €), sotto la cupola di vetro.</li>
+        <li>Pattinaggio al Grand Palais des Glaces dopo cena: ingresso alle 23:00, serata con DJ e luci (39 €).</li>
         <li>Champs-Élysées illuminati e Arco di Trionfo da fuori.</li>
         <li>Metro 6 sopraelevata e passeggiata sulla Senna fino al Trocadéro: la torre scintilla per 5 minuti allo scoccare di ogni ora.</li>
         <li>Cena al Bouillon Pigalle e poi mercatino delle Tuileries (aperto fino alle 23:45).</li>
@@ -1363,7 +1368,7 @@ form.add2{display:grid;gap:10px}
         <li><b>Caveau de la Huchette</b>, 5 Rue de la Huchette: cantina medievale, swing dal vivo e gente che balla.</li>
         <li>Set alle 21:30, 23:00 e 00:30. Andate a quello delle 23:00, arrivando alle 22:45.</li>
         <li>Non si prenota. Studenti under 25: 10 € con il libretto.</li>
-        <li>Ultima metro verso l'1:00; dopo, Noctilien o taxi/Uber (circa 10 minuti).</li>
+        <li>Ultima metro 4 verso le 00:40: uscite entro le 00:25. Se la perdete, bus notturno Noctilien.</li>
       </ul>
     </div>
   </div>
@@ -1875,9 +1880,9 @@ var attractions = [
  more:['Apre alle 10: martedì ci arrivate verso le 10:40.','Il giardino interno semicircolare è il punto più fotografato.','Di fronte c\'è il Grand Palais, dove avete pattinato domenica.']},
 {id:'grand_palais', cat:'attivita', name:'Grand Palais des Glaces', lat:48.8661, lng:2.3125, emoji:'⛸',
  addr:'Grand Palais, Avenue Winston Churchill, 75008 Paris',
- desc:'La pista di pattinaggio sotto la grande cupola di vetro del Grand Palais. Prenotata la sessione 14–19: pattinate fino alla chiusura.',
- hours:'Sessione 14–19', price:'32 € a testa (online)', visitTime:'1 ora', zone:'Champs-Élysées',
- when:'Dom 18:05', transport:[{line:'Metro 1',name:'Champs-Élysées–Clemenceau'},{line:'Metro 9',name:'Franklin D. Roosevelt'}],
+ desc:'La pista di pattinaggio sotto la grande cupola di vetro del Grand Palais. Domenica sera dopo cena: ingresso alle 23:00 (arrivate verso le 22:30), sessione serale con DJ e luci. Entrata Gabrielle Chanel, 7 Avenue Winston-Churchill.',
+ hours:'Sessioni 10–13, 14–19 e 20–2 · ingresso a orario', price:'Sera 39 € a testa, pattini compresi (online)', visitTime:'1 ora', zone:'Champs-Élysées',
+ when:'Dom 23:00', transport:[{line:'Metro 1',name:'Champs-Élysées–Clemenceau'},{line:'Metro 9',name:'Franklin D. Roosevelt'}],
  wikiIt:'Grand Palais',
  more:['Portate i guanti: servono per pattinare.','La navata in vetro e acciaio è del 1900, restaurata e riaperta nel 2024.']},
 {id:'champs', cat:'viste', name:'Champs-Élysées illuminati', lat:48.8698, lng:2.3078, emoji:'✨',
@@ -2022,7 +2027,7 @@ var attractions = [
  hours:'Set alle 21:30, 23:00 e 00:30', price:'Studenti under 25: 10 € con il libretto', visitTime:'La serata', zone:'Quartiere Latino',
  when:'Lun 23:00', transport:[{line:'Metro 4',name:'Saint-Michel'},{line:'RER B',name:'Saint-Michel'}],
  wikiEn:'Caveau de la Huchette',
- more:['Non si prenota: si paga all\'ingresso.','È nel film La La Land: la scena del ballo è girata qui.','Ultima metro verso l\'1:00; dopo, Noctilien o taxi/Uber (circa 10 minuti fino all\'hotel).']},
+ more:['Non si prenota: si paga all\'ingresso.','È nel film La La Land: la scena del ballo è girata qui.','Ultima metro 4 verso le 00:40: uscite entro le 00:25. Se la perdete, bus notturno Noctilien.']},
 /* --- martedì --- */
 {id:'mamiche', cat:'cibo', name:'Mamiche', lat:48.8706, lng:2.35971, emoji:'🥐',
  addr:'32 Rue du Château d\'Eau, 75010 Paris',
@@ -3727,7 +3732,8 @@ function bClean(o){
   var amt = Number(o.amount);
   return {id:String(o.id||('l'+Date.now()+Math.random().toString(36).slice(2,6))), desc:String(o.desc||'').slice(0,80),
     cat:BCATS.indexOf(o.cat)>=0?o.cat:'Altro', amount:isFinite(amt)?Math.round(amt*100)/100:0,
-    payer:PEOPLE.indexOf(o.payer)>=0?o.payer:'Lorenzo', paid:!!o.paid, created:Number(o.created)||Date.now()};
+    payer:PEOPLE.indexOf(o.payer)>=0?o.payer:'Lorenzo', paid:o.kind==='rimb'?true:!!o.paid, created:Number(o.created)||Date.now(),
+    kind:o.kind==='rimb'?'rimb':'spesa'};
 }
 var bItems = [], bArmed = null;
 try{ var _b = JSON.parse(localStorage.getItem(BKEY)||'[]'); if(Array.isArray(_b)) bItems = _b.map(bClean); }catch(e){}
@@ -3742,45 +3748,76 @@ function segWire(boxId, inputId){
 }
 segWire('catChips','fCat'); segWire('whoSeg','fWho'); segWire('paidSeg','fPaid');
 function bSum(arr){ return arr.reduce(function(s,x){ return s+x.amount; },0); }
+function isR(x){ return x.kind==='rimb'; }
+function bState(){
+  var all = bItems.slice().sort(function(a,b){ return a.created-b.created; });
+  var exp = all.filter(function(x){ return !isR(x); }), rim = all.filter(isR);
+  var paidL = exp.filter(function(x){ return x.paid; }), paid = bSum(paidL);
+  function hp(w){ return bSum(paidL.filter(function(x){ return x.payer===w; })); }
+  function sent(w){ return bSum(rim.filter(function(x){ return x.payer===w; })); }
+  /* bilancio di Lollo: quanto ha anticipato oltre la sua metà, tolti i rimborsi */
+  var diff = hp('Lorenzo') - paid/2 + sent('Lorenzo') - sent('Iaia');
+  diff = Math.round(diff*100)/100;
+  return {all:all, exp:exp, rim:rim, paid:paid, tot:bSum(exp), hp:hp, sent:sent, diff:diff};
+}
 function renderBudget(){
-  var list = bItems.slice().sort(function(a,b){ return a.created-b.created; });
-  var tot = bSum(list), paidL = list.filter(function(x){ return x.paid; }), paid = bSum(paidL);
+  var st = bState(), list = st.exp, tot = st.tot, paid = st.paid, diff = st.diff, s = $b('saldo');
   $b('sTot').textContent = fmtE(tot); $b('sPaid').textContent = fmtE(paid);
   $b('sTodo').textContent = fmtE(tot-paid); $b('sEach').textContent = fmtE(tot/2);
-  var byL = bSum(paidL.filter(function(x){ return x.payer==='Lorenzo'; })), diff = byL - paid/2, s = $b('saldo');
-  if(paid === 0) s.textContent = 'Nessuna spesa ancora pagata.';
-  else if(Math.abs(diff) < 0.005) s.innerHTML = 'Siete pari: ognuno ha pagato <b>'+fmtE(paid/2)+'</b>.';
-  else s.innerHTML = (diff>0?'Iaia deve a Lollo ':'Lollo deve a Iaia ')+'<b>'+fmtE(Math.abs(diff))+'</b> <span class="bsub">(sulle spese già pagate)</span>';
+  var pb = $b('bPari');
+  if(paid === 0){ s.textContent = 'Nessuna spesa ancora pagata.'; pb.hidden = true; }
+  else if(Math.abs(diff) < 0.005){ s.innerHTML = '🤝 Siete in pari: ognuno ha pagato <b>'+fmtE(paid/2)+'</b>.'; pb.hidden = true; }
+  else {
+    var deb = diff>0 ? 'Iaia' : 'Lollo', cre = diff>0 ? 'Lollo' : 'Iaia';
+    s.innerHTML = deb+' deve a '+cre+' <b>'+fmtE(Math.abs(diff))+'</b> <span class="bsub">(sulle spese già pagate)</span>';
+    pb.hidden = false;
+    pb.classList.toggle('arm', bArmed==='pari');
+    pb.textContent = bArmed==='pari' ? '✅ Conferma: '+deb+' ha dato '+fmtE(Math.abs(diff))+' a '+cre : '🤝 In pari · debiti saldati';
+  }
   /* bilancio di ciascuno */
-  var allPaid = paid, tot2 = tot;
   $b('pCards').innerHTML = PEOPLE.map(function(who){
     var mine = list.filter(function(x){ return x.payer===who; });
-    var hp = bSum(mine.filter(function(x){ return x.paid; }));
-    var dp = bSum(mine.filter(function(x){ return !x.paid; }));
-    var bal = hp - allPaid/2, cls = Math.abs(bal)<0.005 ? 'zero' : (bal>0?'plus':'minus');
-    var other = PNAME[who==='Lorenzo'?'Iaia':'Lorenzo'];
-    var bt = cls==='zero' ? 'In pari' : (bal>0 ? '+'+fmtE(bal)+' · deve ricevere' : '−'+fmtE(-bal)+' · deve dare a '+other);
+    var hp = st.hp(who), dp = bSum(mine.filter(function(x){ return !x.paid; }));
+    var other = who==='Lorenzo'?'Iaia':'Lorenzo';
+    var bal = Math.round((hp - paid/2 + st.sent(who) - st.sent(other))*100)/100;
+    var cls = Math.abs(bal)<0.005 ? 'zero' : (bal>0?'plus':'minus');
+    var bt = cls==='zero' ? '🤝 In pari' : (bal>0 ? '+'+fmtE(bal)+' · deve ricevere' : '−'+fmtE(-bal)+' · deve dare a '+PNAME[other]);
+    var rimb = st.sent(who) - st.sent(other);
     var k = who==='Lorenzo'?'l':'i';
     return '<div class="pcard '+k+'"><h4><i class="av '+k+'">'+(k==='l'?'L':'I')+'</i>'+esc(PNAME[who])+'</h4>'+
       '<div class="prow"><span>Ha pagato</span><b>'+fmtE(hp)+'</b></div>'+
       '<div class="prow"><span>Deve ancora pagare</span><b>'+fmtE(dp)+'</b></div>'+
-      '<div class="prow"><span>Sua quota (metà)</span><b>'+fmtE(tot2/2)+'</b></div>'+
-      '<div class="prow"><span>Spese a suo nome</span><b>'+mine.length+'</b></div>'+
+      '<div class="prow"><span>Sua quota (metà)</span><b>'+fmtE(tot/2)+'</b></div>'+
+      (st.rim.length ? '<div class="prow"><span>Rimborsi '+(rimb>=0?'dati':'ricevuti')+'</span><b>'+fmtE(Math.abs(rimb))+'</b></div>' : '<div class="prow"><span>Spese a suo nome</span><b>'+mine.length+'</b></div>')+
       '<div class="pbal '+cls+'">'+bt+'</div></div>';
   }).join('');
-  $b('sList').innerHTML = list.map(function(x){
-    return '<tr data-id="'+esc(x.id)+'"><td>'+esc(x.desc)+'<br><span class="bsub">'+(CATICO[x.cat]||'')+' '+esc(x.cat)+'</span></td><td><span class="whochip"><i class="av '+(x.payer==='Lorenzo'?'l':'i')+'">'+(x.payer==='Lorenzo'?'L':'I')+'</i>'+esc(PNAME[x.payer]||x.payer)+'</span></td>'+
+  $b('sList').innerHTML = st.all.map(function(x){
+    var k = x.payer==='Lorenzo'?'l':'i';
+    var who = '<span class="whochip"><i class="av '+k+'">'+(k==='l'?'L':'I')+'</i>'+esc(PNAME[x.payer]||x.payer)+'</span>';
+    if(isR(x)) return '<tr class="rimrow" data-id="'+esc(x.id)+'"><td>🤝 '+esc(x.desc)+'<br><span class="bsub">Rimborso · non è una spesa</span></td><td>'+who+'</td>'+
+      '<td><span class="pill paid">Saldato</span></td><td class="num">'+fmtE(x.amount)+'</td>'+
+      '<td><button class="del'+(bArmed===x.id?' arm':'')+'" data-act="del" aria-label="Elimina">'+(bArmed===x.id?'Elimina?':'✕')+'</button></td></tr>';
+    return '<tr data-id="'+esc(x.id)+'"><td>'+esc(x.desc)+'<br><span class="bsub">'+(CATICO[x.cat]||'')+' '+esc(x.cat)+'</span></td><td>'+who+'</td>'+
       '<td><button class="pill'+(x.paid?' paid':'')+'" data-act="toggle">'+(x.paid?'Pagato':'Da pagare')+'</button></td>'+
       '<td class="num">'+fmtE(x.amount)+'</td>'+
       '<td><button class="del'+(bArmed===x.id?' arm':'')+'" data-act="del" aria-label="Elimina">'+(bArmed===x.id?'Elimina?':'✕')+'</button></td></tr>';
   }).join('');
-  $b('sEmpty').hidden = list.length > 0;
+  $b('sEmpty').hidden = st.all.length > 0;
   var max = Math.max.apply(null, [1].concat(BCATS.map(function(c){ return bSum(list.filter(function(x){ return x.cat===c; })); })));
   $b('bcats').innerHTML = BCATS.map(function(c){
     var v = bSum(list.filter(function(x){ return x.cat===c; }));
     return '<div class="bcat"><span>'+c+'</span><span class="bbar"><i style="width:'+Math.round(v/max*100)+'%"></i></span><span class="n">'+fmtE(v)+'</span></div>';
   }).join('');
 }
+$b('bPari').addEventListener('click', function(){
+  var st = bState(), d = st.diff;
+  if(Math.abs(d) < 0.005) return;
+  if(bArmed !== 'pari'){ bArmed = 'pari'; renderBudget(); setTimeout(function(){ if(bArmed==='pari'){ bArmed=null; renderBudget(); } }, 5000); return; }
+  bArmed = null;
+  var payer = d>0 ? 'Iaia' : 'Lorenzo', to = d>0 ? 'Lollo' : 'Iaia';
+  var x = bClean({kind:'rimb', desc:PNAME[payer]+' → '+to, amount:Math.abs(d), cat:'Altro', payer:payer, paid:true, created:Date.now()});
+  bItems.push(x); bSave(); fbWrite('set', x); renderBudget();
+});
 $b('addForm').addEventListener('submit', function(e){
   e.preventDefault(); $b('fErr').textContent = '';
   var desc = $b('fDesc').value.trim();
@@ -3797,7 +3834,7 @@ $b('sList').addEventListener('click', function(e){
   var id = b.closest('tr').getAttribute('data-id');
   if(b.getAttribute('data-act') === 'toggle'){
     bArmed = null;
-    bItems = bItems.map(function(x){ if(x.id===id){ x.paid = !x.paid; fbWrite('upd', x); } return x; });
+    bItems = bItems.map(function(x){ if(x.id===id && !isR(x)){ x.paid = !x.paid; fbWrite('upd', x); } return x; });
     bSave(); renderBudget();
   } else {
     if(bArmed !== id){ bArmed = id; renderBudget(); setTimeout(function(){ if(bArmed===id){ bArmed=null; renderBudget(); } }, 4000); return; }
@@ -3884,8 +3921,8 @@ fbStart();
 /* ── 20. SCHEDE (tabs) ─────────────────────────────────── */
 const DAYS = [
  {id:'d1', date:'DOMENICA 20 DICEMBRE', title:'Amonē, Orsay, Louvre, luci e Torre Eiffel di sera',
-  facts:[['Orsay','14:30'],['Louvre','16:30'],['Sera','Bouillon Pigalle + mercatino']],
-  warn:['Orari fissi: Orsay alle 14:30 e Louvre alle 16:30 (prenotati). Grolet al Meurice: ordine in Click & Collect, ritiro senza fila.','Amonē è stretto: cordon bleu da asporto. Se il volo è in ritardo, saltatelo e andate dritti all\'Orsay.'],
+  facts:[['Orsay','14:30'],['Louvre','16:30'],['Sera','Bouillon Pigalle + pattinaggio 23:00']],
+  warn:['Orari fissi: Orsay alle 14:30 e Louvre alle 16:30 (prenotati). Grolet al Meurice: ordine in Click & Collect, ritiro senza fila.','Dopo cena pattinaggio al Grand Palais con ingresso alle 23:00 (arrivate alle 22:30). Lasciate la pista entro mezzanotte per prendere l\'ultima metro. Il mercatino delle Tuileries lo vedete lunedì uscendo dall\'Orangerie.','Amonē è stretto: cordon bleu da asporto. Se il volo è in ritardo, saltatelo e andate dritti all\'Orsay.'],
   rows:[
   {t:'08:00',k:'fly',title:'Volo Fiumicino → Paris-Beauvais',note:'Arrivo alle 11:05. Carta d\'imbarco sul telefono.'},
   {t:'11:05',k:'fly',title:'Atterraggio a Beauvais',note:'Uscite e seguite le indicazioni per la navetta Aérobus.'},
@@ -3901,16 +3938,15 @@ const DAYS = [
   {t:'16:15',k:'move',title:'A piedi sotto i portici di Rue de Rivoli fino alla Piramide',note:'10–12 minuti.'},
   {t:'16:30',k:'see',must:1,title:'Louvre',note:'Prenotato alle 16:30, chiude alle 18. Puntate dritto su Gioconda e Nike di Samotracia (ala Denon), poi Venere di Milo.',see:'Foto alla Piramide entrando.',p:'louvre',q:'Musée du Louvre'},
   {t:'17:50',k:'move',title:'Metro 1 · Palais Royal → Champs-Élysées–Clemenceau',note:'Circa 10 minuti.'},
-  {t:'18:05',k:'fun',title:'Grand Palais des Glaces',note:'Sessione 14–19, 32 €: pattinate fino alle 19 sotto la cupola di vetro.',p:'grand_palais',q:'Grand Palais'},
-  {t:'19:00',k:'see',must:1,title:'Luci degli Champs-Élysées',note:'Risalite l\'avenue a piedi verso l\'Arco, circa 25 minuti.',p:'champs',q:'Avenue des Champs-Élysées'},
-  {t:'19:30',k:'see',must:1,title:'Arc de Triomphe · esterno',note:'Foto dal centro dell\'avenue o dal sottopassaggio.',p:'arco',q:'Arc de Triomphe'},
+  {t:'18:05',k:'see',must:1,title:'Luci degli Champs-Élysées',note:'Risalite l\'avenue a piedi verso l\'Arco con calma, vetrine e luci di Natale: circa 30–40 minuti.',see:'Partendo da Clemenceau passate davanti al Grand Palais, dove tornate stasera a pattinare.',p:'champs',q:'Avenue des Champs-Élysées'},
+  {t:'18:45',k:'see',must:1,title:'Arc de Triomphe',note:'Foto dal centro dell\'avenue o dal sottopassaggio.',see:'💡 Avete tempo fino alle 19:45: potete salire sulla terrazza (gratis under 26 UE con documento) e vedere gli Champs illuminati dall\'alto.',p:'arco',q:'Arc de Triomphe'},
   {t:'19:45',k:'move',title:'Metro 6 · Étoile → Bir-Hakeim',note:'Circa 10 minuti.',see:'La tratta è sopraelevata: attraversando la Senna vedete la Torre Eiffel illuminata.',q:'Charles de Gaulle-Étoile'},
-  {t:'20:00',k:'see',title:'Torre Eiffel di sera · passeggiata sulla Senna',note:'Dal Pont de Bir-Hakeim (quello di Inception) lungo il fiume fino al Trocadéro. Alle 20:00 la torre scintilla per 5 minuti; la prossima volta è alle 21:00.',p:'bir_hakeim',q:'Pont de Bir-Hakeim'},
-  {t:'20:40',k:'move',title:'Metro 6 → Étoile, metro 2 → Pigalle',note:'Circa 25 minuti.',p:'trocadero',q:'Trocadéro metro'},
-  {t:'21:00',k:'eat',must:1,title:'Cena al Bouillon Pigalle',note:'Non si prenota: fila, che di solito scorre veloce.',p:'bouillon_pigalle',q:'Bouillon Pigalle'},
-  {t:'22:10',k:'move',title:'Metro 12 · Pigalle → Concorde',note:'Diretta, circa 10 minuti.',see:'Place de la Concorde illuminata, con l\'obelisco.'},
-  {t:'22:20',k:'see',title:'Mercatino di Natale delle Tuileries',opt:1,note:'Aperto fino alle 23:45. Vin chaud, churros o una crêpe come dolce.',see:'💡 Se siete distrutti dal viaggio, tornate in hotel dopo il Bouillon: il mercatino lo vedete lunedì uscendo dall\'Orangerie, che è nello stesso giardino.',p:'tuileries',q:'Jardin des Tuileries'},
-  {t:'23:20',k:'move',title:'Rientro · metro 7 Palais Royal → Poissonnière',note:'Diretta, circa 10 minuti.',see:'Uscendo dalle Tuileries vedete la Piramide del Louvre illuminata.',q:'Palais Royal - Musée du Louvre metro'}
+  {t:'20:00',k:'see',must:1,title:'Torre Eiffel che scintilla',note:'Dal Pont de Bir-Hakeim (quello di Inception): alle 20:00 la torre scintilla per 5 minuti. Foto e poi via, la cena vi aspetta.',p:'bir_hakeim',q:'Pont de Bir-Hakeim'},
+  {t:'20:10',k:'move',title:'Metro 6 → Étoile, metro 2 → Pigalle',note:'Circa 25 minuti.',q:'Bir-Hakeim metro'},
+  {t:'20:35',k:'eat',must:1,title:'Cena al Bouillon Pigalle',note:'Non si prenota: fila, che di solito scorre veloce. Cenate con calma: uscite verso le 22:00.',p:'bouillon_pigalle',q:'Bouillon Pigalle'},
+  {t:'22:00',k:'move',title:'Metro 12 · Pigalle → Concorde, metro 1 → Champs-Élysées–Clemenceau',note:'Circa 20 minuti, poi 5 minuti a piedi.',see:'Place de la Concorde illuminata, con l\'obelisco.'},
+  {t:'22:30',k:'fun',must:1,title:'Grand Palais des Glaces · serata (ingresso 23:00)',note:'Entrata Gabrielle Chanel, 7 Avenue Winston-Churchill. Arrivate verso le 22:30: ci sono controlli di sicurezza, deposito borse e la consegna dei pattini, e consigliano di presentarsi una ventina di minuti prima della fascia. Sessione serale con DJ e luci, 39 € a testa, pattini compresi. Guanti obbligatori.',p:'grand_palais',q:'Grand Palais'},
+  {t:'00:05',k:'move',title:'Rientro in hotel · metro 1 + 4',note:'Champs-Élysées–Clemenceau → Châtelet, poi metro 4 → Château d\'Eau, circa 25 minuti. La domenica le ultime metro passano verso le 00:40: lasciate la pista entro mezzanotte per non perdere la coincidenza a Châtelet. Se la perdete: bus notturno Noctilien.'}
  ]},
  {id:'d2', date:'LUNEDÌ 21 DICEMBRE', title:'Montmartre, Orangerie, Opéra, Panthéon, Quartiere Latino e jazz',
   facts:[['Uscita','9:30'],['Opéra','13:00 (fino alle 13:30)'],['Sera','Atelier + Caveau']],
@@ -3926,7 +3962,7 @@ const DAYS = [
   {t:'11:20',k:'see',title:'Le Mur des Je t\'aime',note:'Square Jehan-Rictus, Place des Abbesses. ⚠️ Da marzo 2026 il muro è transennato per sicurezza: probabilmente lo vedrete solo da dietro le barriere. Passateci lo stesso, è sulla strada, e la piazza delle Abbesses merita.',p:'jetaime',q:'Le Mur des Je t\'aime'},
   {t:'11:30',k:'see',title:'Rue Lepic + Moulin Rouge',note:'Passate davanti al Café des 2 Moulins (il bar di Amélie) e arrivate al Moulin Rouge per la foto.',p:'moulin_rouge',q:'Moulin Rouge'},
   {t:'11:40',k:'move',title:'Metro 12 · Pigalle → Concorde',note:'Pigalle è a 5 minuti a piedi dal Moulin Rouge. Diretta, circa 10 minuti.'},
-  {t:'12:00',k:'see',must:1,title:'Musée de l\'Orangerie',note:'Biglietto Airbnb valido dalle 11:30 alle 15:30. Le Ninfee di Monet nelle due sale ovali.',see:'L\'Orangerie è dentro le Tuileries: uscendo vedete il mercatino di giorno.',p:'orangerie',q:'Musée de l\'Orangerie'},
+  {t:'12:00',k:'see',must:1,title:'Musée de l\'Orangerie',note:'Biglietto Airbnb valido dalle 11:30 alle 15:30. Le Ninfee di Monet nelle due sale ovali.',see:'L\'Orangerie è dentro le Tuileries: uscendo fate un giro al mercatino di Natale (vin chaud, churros), 15 minuti e poi metro 8 alla Concorde.',p:'orangerie',q:'Musée de l\'Orangerie'},
   {t:'12:45',k:'move',title:'Metro 8 · Concorde → Opéra',note:'3 fermate.'},
   {t:'13:00',k:'see',must:1,title:'Opéra Garnier · interno',note:'Prenotata alle 13:00, si entra fino alle 13:30. Grande Scalone, Grand Foyer dorato e, se è aperta, la sala con il soffitto di Chagall.',p:'garnier',q:'Opéra Garnier'},
   {t:'14:15',k:'move',title:'A piedi fino al Bouillon Chartier',note:'Circa 10 minuti.'},
@@ -3943,7 +3979,7 @@ const DAYS = [
   {t:'21:30',k:'stay',opt:1,title:'Riposo in hotel',note:'Metro 5 diretta Bastille → Gare de l\'Est, circa 12 minuti. Un\'ora per cambiarsi prima del jazz.',see:'💡 Se non volete ripassare dall\'hotel: da Bastille al Caveau sono circa 25 minuti a piedi lungo la Senna (Île Saint-Louis), oppure metro 1 fino a Châtelet e 8 minuti a piedi.'},
   {t:'22:45',k:'move',title:'Metro 4 · Château d\'Eau → Saint-Michel',note:'Circa 12 minuti.'},
   {t:'23:00',k:'night',title:'Jazz al Caveau de la Huchette',note:'5 Rue de la Huchette, set delle 23:00. Non si prenota; studenti under 25 10 € con il libretto.',p:'caveau',q:'Caveau de la Huchette'},
-  {t:'00:30',k:'move',title:'Rientro in hotel',note:'Ultima metro verso l\'1:00. Dopo: Noctilien o taxi/Uber, circa 10 minuti.'}
+  {t:'00:25',k:'move',title:'Rientro in hotel · metro 4',note:'Saint-Michel → Château d\'Eau, diretta, circa 12 minuti. Il lunedì l\'ultima metro passa verso le 00:40: uscite dal Caveau entro le 00:25 (dopo il primo pezzo del set delle 23:00). Se la perdete: bus notturno Noctilien o 30 minuti a piedi.'}
  ]},
  {id:'d3', date:'MARTEDÌ 22 DICEMBRE', title:'Marais, Petit Palais, Torre Eiffel di giorno e partenza',
   facts:[['Uscita','9:30 con check-out'],['Navetta','13:00 da Porte Maillot'],['Volo','17:05 da Beauvais']],
@@ -3970,8 +4006,8 @@ const TODO = [
  ['✅ Louvre · dom 20, ore 16:30','Preso, gratis.'],
  ['✅ Musée d\'Orsay · dom 20, ore 14:30','Preso.'],
  ['✅ Orangerie · lun 21, fascia 11:30–15:30','Preso su Airbnb, 26 €. Cancellazione gratuita fino al 20/12 alle 11:30: se sul sito ufficiale si libera un biglietto gratis, prendetelo e annullate.'],
- ['✅ Opéra Garnier · lun 21, ore 13:00','Preso. Si entra fino alle 13:30.'],
- ['Grand Palais des Glaces · dom 20, sessione 14–19','32 € a testa, solo online.'],
+ ['✅ Opéra Garnier · lun 21, ore 13:00','Preso, 16 €. Si entra fino alle 13:30.'],
+ ['Grand Palais des Glaces · dom 20, ingresso ore 23:00 (serata)','39 € a testa su legrandpalaisdeglace.fr/billetterie. Pattini compresi, guanti obbligatori.'],
  ['✅ Atelier Entrecôte Bastille · lun 21, ore 20:15 (cena)','Preso su TheFork, sede 21 Bd Beaumarchais (metro Bastille).'],
  ['✅ Cédric Grolet al Meurice · dom 20, ore 16:00 (merenda)','Ordinato in Click & Collect: ritiro al 6 Rue de Castiglione con la conferma sul telefono, senza fila.'],
  ['Navetta Aérobus andata e ritorno','Online, A/R 29,90 €. Ritorno con la corsa delle 13:00 da Porte Maillot.'],
