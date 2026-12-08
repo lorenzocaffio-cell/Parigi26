@@ -1,5 +1,5 @@
 /* Service worker: tiene l'app disponibile anche senza rete */
-var CACHE = 'parigi-v18';
+var CACHE = 'parigi-v19';
 var SHELL = ['./', './index.html', './manifest.json', './icon-180.png', './icon-512.png'];
 
 self.addEventListener('install', function(e){
@@ -14,7 +14,10 @@ self.addEventListener('activate', function(e){
 self.addEventListener('fetch', function(e){
   var req = e.request;
   if(req.method !== 'GET') return;
-  var sameOrigin = new URL(req.url).origin === self.location.origin;
+  var u = new URL(req.url);
+  /* il budget condiviso (Firebase) va sempre in rete, mai in cache */
+  if(/googleapis\.com$|firebaseio\.com$/.test(u.hostname)) return;
+  var sameOrigin = u.origin === self.location.origin;
 
   if(req.mode === 'navigate'){
     e.respondWith(

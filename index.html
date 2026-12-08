@@ -1042,6 +1042,8 @@ form.add2{display:grid;gap:10px}
 .alt .ds{font-size:12.5px;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .alt .go{font-size:12px;font-weight:700;color:#7B2FBE;white-space:nowrap}
 .bshare{display:flex;gap:8px;flex-wrap:wrap}
+.sync{font-size:13px;margin:-4px 0 13px;padding:7px 12px;border-radius:999px;display:inline-block;font-weight:600}
+.sync.off{background:#eee;color:#555}.sync.wait{background:#fff3d6;color:#7a5600}.sync.on{background:#dff3e4;color:#1d6b35}.sync.err{background:#fde2e2;color:#9b1c1c}
 .ferr{color:#c0392b;font-size:13px;margin:8px 0 0;min-height:1em}
 .bcats{display:grid;gap:8px}
 .bcat{display:grid;grid-template-columns:120px 1fr 76px;gap:10px;align-items:center;font-size:13.5px}
@@ -1229,6 +1231,7 @@ form.add2{display:grid;gap:10px}
     <div class="stat"><span class="k">A testa</span><span class="v" id="sEach">0 €</span></div>
   </div>
   <p class="saldo" id="saldo">Nessuna spesa ancora pagata.</p>
+  <p class="sync off" id="bSync">📱 Solo su questo telefono</p>
   <div class="box addcard">
     <h3>💶 Nuova spesa</h3>
     <form class="add2" id="addForm" autocomplete="off">
@@ -1261,7 +1264,7 @@ form.add2{display:grid;gap:10px}
     <h3>Per categoria</h3>
     <div class="bcats" id="bcats"></div>
   </div>
-  <div class="box" style="margin-top:13px">
+  <div class="box" style="margin-top:13px" id="bManual">
     <h3>Tra i vostri telefoni</h3>
     <p class="note" style="margin-bottom:10px">Le spese restano salvate su questo telefono. Per averle anche sull'altro: «Invia» le manda in chat, sull'altro telefono «Importa» e incolla il messaggio.</p>
     <div class="bshare"><button class="bbtn" id="bExport">📤 Invia le spese</button><button class="bbtn ghost" id="bImport">📥 Importa</button></div>
@@ -3757,7 +3760,7 @@ $b('addForm').addEventListener('submit', function(e){
   if(!desc){ $b('fErr').textContent = 'Scrivi una descrizione.'; return; }
   if(!isFinite(amount) || amount <= 0){ $b('fErr').textContent = 'Scrivi un importo valido, ad esempio 29,90.'; return; }
   bItems.push(bClean({desc:desc, amount:amount, cat:$b('fCat').value, payer:$b('fWho').value, paid:$b('fPaid').value==='1', created:Date.now()}));
-  bSave(); renderBudget();
+  bSave(); fbWrite('set', bItems[bItems.length-1]); renderBudget();
   $b('fDesc').value = ''; $b('fAmt').value = '';
   var ab=document.querySelector('.addbtn'); ab.classList.add('ok'); ab.textContent='✓ Aggiunta'; setTimeout(function(){ ab.classList.remove('ok'); ab.textContent='＋ Aggiungi spesa'; },1400);
 });
@@ -3766,11 +3769,11 @@ $b('sList').addEventListener('click', function(e){
   var id = b.closest('tr').getAttribute('data-id');
   if(b.getAttribute('data-act') === 'toggle'){
     bArmed = null;
-    bItems = bItems.map(function(x){ if(x.id===id) x.paid = !x.paid; return x; });
+    bItems = bItems.map(function(x){ if(x.id===id){ x.paid = !x.paid; fbWrite('upd', x); } return x; });
     bSave(); renderBudget();
   } else {
     if(bArmed !== id){ bArmed = id; renderBudget(); setTimeout(function(){ if(bArmed===id){ bArmed=null; renderBudget(); } }, 4000); return; }
-    bArmed = null; bItems = bItems.filter(function(x){ return x.id!==id; }); bSave(); renderBudget();
+    bArmed = null; bItems = bItems.filter(function(x){ return x.id!==id; }); fbWrite('del', {id:id}); bSave(); renderBudget();
   }
 });
 /* passare le spese da un telefono all'altro */
@@ -3798,10 +3801,57 @@ $b('bImport').addEventListener('click', function(){
       else { bItems.push(x); nuove++; }
     });
     bSave(); renderBudget();
+    bItems.forEach(function(x){ fbWrite('set', x); });
     bMsg(nuove+' spese nuove, '+agg+' aggiornate.');
   }catch(e){ bMsg('Il testo incollato non è valido.'); }
 });
+/* budget condiviso online (Firebase Firestore) */
+var FB_CONFIG = {
+  apiKey: "AIzaSyA3DLxgprOd5LXvB3u7L_mElOkYGK7MaN0",
+  authDomain: "parigi-lollo-iaia.firebaseapp.com",
+  projectId: "parigi-lollo-iaia",
+  storageBucket: "parigi-lollo-iaia.firebasestorage.app",
+  messagingSenderId: "1012819732149",
+  appId: "1:1012819732149:web:7440e7ee17f444e17700fc"
+};
+var FB_TRIP = 'parigi-lollo-iaia-18f615b60620';
+var fb = null;
+function bSyncSet(cls, txt){ var e = $b('bSync'); e.className = 'sync '+cls; e.textContent = txt; }
+function fbWrite(op, x){
+  if(!fb) return;
+  var r = fb.doc(fb.col, x.id);
+  var p = op==='set' ? fb.setDoc(r, x) : op==='upd' ? fb.updateDoc(r, {paid:x.paid}) : fb.deleteDoc(r);
+  p.catch(function(e){ bSyncSet('err', '⚠️ Non salvata online ('+(e && (e.code||e.message))+')'); });
+}
+function fbStart(){
+  if(!FB_CONFIG){ bSyncSet('off', '📱 Solo su questo telefono'); return; }
+  bSyncSet('wait', '⏳ Collegamento al budget condiviso…');
+  var V = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  Promise.all([import(V+'firebase-app.js'), import(V+'firebase-firestore.js')]).then(function(m){
+    var A = m[0], F = m[1], app = A.initializeApp(FB_CONFIG), db;
+    try{ db = F.initializeFirestore(app, {localCache: F.persistentLocalCache()}); }catch(e){ db = F.getFirestore(app); }
+    var col = F.collection(db, 'viaggi', FB_TRIP, 'spese');
+    fb = {col:col, doc:F.doc, setDoc:F.setDoc, updateDoc:F.updateDoc, deleteDoc:F.deleteDoc};
+    var migrated = false;
+    try{ migrated = localStorage.getItem('parigiSpeseMig') === FB_TRIP; }catch(e){}
+    F.onSnapshot(col, {includeMetadataChanges:true}, function(snap){
+      var arr = []; snap.forEach(function(d){ arr.push(bClean(d.data())); });
+      if(!migrated && !snap.metadata.fromCache){
+        /* la prima volta carica online le spese già salvate su questo telefono */
+        var have = {}; arr.forEach(function(x){ have[x.id] = 1; });
+        bItems.forEach(function(x){ if(!have[x.id]){ fbWrite('set', x); arr.push(x); } });
+        migrated = true; try{ localStorage.setItem('parigiSpeseMig', FB_TRIP); }catch(e){}
+      }
+      if(!migrated && !arr.length) return; /* niente cache ancora: tieni quelle locali */
+      bItems = arr; bSave(); renderBudget();
+      if(snap.metadata.fromCache) bSyncSet('wait', '📴 Offline · si aggiorna appena torna la rete');
+      else bSyncSet('on', '🟢 Budget condiviso · in tempo reale');
+      var mb = $b('bManual'); if(mb) mb.hidden = true;
+    }, function(e){ bSyncSet('err', '⚠️ Budget condiviso non raggiungibile ('+(e && (e.code||e.message))+')'); });
+  }).catch(function(){ bSyncSet('wait', '📴 Offline · uso le spese salvate sul telefono'); });
+}
 renderBudget();
+fbStart();
 
 /* ── 20. SCHEDE (tabs) ─────────────────────────────────── */
 const DAYS = [
