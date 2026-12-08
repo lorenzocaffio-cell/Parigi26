@@ -1278,7 +1278,7 @@ form.add2{display:grid;gap:10px}
         <thead><tr><th>Posto</th><th>Quando</th></tr></thead>
         <tbody>
           <tr class="pinrow" onclick="openPin('amone')"><td>Amonē ★</td><td>Dom 13:45 · pranzo al volo</td></tr>
-          <tr class="pinrow" onclick="openPin('grolet')"><td>Cédric Grolet Opéra ★</td><td>Dom 16:05 · merenda</td></tr>
+          <tr class="pinrow" onclick="openPin('grolet_meurice')"><td>Cédric Grolet al Meurice ★</td><td>Dom 16:00 · merenda col popcorn 🍿</td></tr>
           <tr class="pinrow" onclick="openPin('bouillon_pigalle')"><td>Bouillon Pigalle ★</td><td>Dom 21:00 · cena</td></tr>
           <tr class="pinrow" onclick="openPin('tuileries')"><td>Mercatino Tuileries</td><td>Dom 22:20 · dolce</td></tr>
           <tr class="pinrow" onclick="openPin('alexine')"><td>Boulangerie Alexine ★</td><td>Lun 11:00 · colazione</td></tr>
@@ -1296,6 +1296,7 @@ form.add2{display:grid;gap:10px}
       <h3>Da provare</h3>
       <ul>
         <li><b>Cordon bleu</b>: Amonē</li>
+        <li><b>Il dolce al popcorn</b>: Cédric Grolet al Meurice</li>
         <li><b>Entrecôte con salsa e frites</b>: L'Atelier Entrecôte</li>
         <li><b>Piatti da bouillon</b> (uovo mimosa, bourguignon, profiteroles) a prezzi bassi: Bouillon Pigalle e Chartier</li>
         <li><b>Crêpe enormi da asporto</b>: Au P'tit Grec</li>
@@ -1387,7 +1388,7 @@ form.add2{display:grid;gap:10px}
         <li><b>Musei gratis sotto i 26 anni (UE)</b>: Louvre, Orsay, Orangerie, Petit Palais e Panthéon, con un documento. Al Panthéon non si prenota: biglietto gratuito alla cassa.</li>
         <li><b>Louvre</b>: con il biglietto a orario di solito non si entra prima dell'orario prenotato.</li>
         <li><b>Due punti stretti</b>: domenica Amonē da asporto per essere all'Orsay alle 14:30; lunedì uscite dalle Galeries Lafayette verso le 16:00 per il Panthéon.</li>
-        <li><b>Grolet</b> chiude alle 18 e i pezzi famosi finiscono: non arrivate dopo le 17.</li>
+        <li><b>Grolet al Meurice</b> apre solo 12–18 (mer–dom) e i pezzi famosi finiscono: andateci domenica alle 16, non più tardi.</li>
         <li><b>Torre Eiffel</b>: da vicino domenica sera; di giorno da lontano dalla terrazza delle Galeries e dalla Passerelle Senghor.</li>
       </ul>
     </div>
@@ -1409,7 +1410,7 @@ form.add2{display:grid;gap:10px}
     <table class="fix">
       <thead><tr><th>Tema</th><th>Cosa ho deciso e perché</th></tr></thead>
       <tbody>
-        <tr><td>Grolet domenica</td><td>Il negozio di Avenue de l'Opéra è chiuso lunedì e martedì: resta solo domenica, come merenda.</td></tr>
+        <tr><td>Grolet domenica</td><td>Quello al Meurice (6 Rue de Castiglione, il dolce al popcorn) è chiuso lunedì e martedì: resta solo domenica, come merenda tra Orsay e Louvre.</td></tr>
         <tr><td>Montmartre lunedì mattina</td><td>Domenica pomeriggio serve per Orsay e Louvre. Amonē resta domenica a pranzo (lunedì fa solo pranzo, martedì è chiuso).</td></tr>
         <tr><td>Montmartre dall'alto</td><td>Sacré-Cœur alle 10 con poca gente, poi tutto in discesa per Rue Lepic con la colazione da Alexine, e metro 12 diretta da Pigalle all'Orangerie.</td></tr>
         <tr><td>Orsay e Louvre domenica</td><td>Lunedì l'Orsay è chiuso e martedì i biglietti partono dalle 12, troppo tardi per la navetta. Domenica Orsay alle 14:30 e Louvre alle 16:30: sono uno di fronte all'altro.</td></tr>
@@ -1831,11 +1832,17 @@ var attractions = [
  when:'Lun 11:30', transport:[{line:'Metro 2',name:'Blanche'},{line:'Metro 12',name:'Pigalle'}],
  wikiIt:'Moulin Rouge',
  more:['Il Café des 2 Moulins è al 15 di Rue Lepic.','Nell\'aprile 2024 le pale sono crollate: sono state rimontate pochi mesi dopo.']},
+{id:'grolet_meurice', cat:'cibo', name:'Cédric Grolet · Le Meurice', lat:48.86566, lng:2.32784, emoji:'🍿',
+ addr:'6 Rue de Castiglione, 75001 Paris',
+ desc:'La pasticceria di Cédric Grolet all\'Hôtel Le Meurice, accanto alle Tuileries: qui c\'è il dolce al popcorn. Merenda di domenica.',
+ hours:'Mer–dom 12–18 · lunedì e martedì chiuso', price:'Pasticceria di lusso', visitTime:'15–20 min', zone:'Tuileries',
+ when:'Dom 16:00 ★', transport:[{line:'Metro 1',name:'Tuileries'},{line:'Metro 1 · 8 · 12',name:'Concorde'}],
+ more:['C\'è fila e i pezzi finiscono durante il pomeriggio: chiedete subito del popcorn.','Esce su Rue de Rivoli: la Piramide del Louvre è a 10–12 minuti a piedi lungo i portici.']},
 {id:'grolet', cat:'cibo', name:'Cédric Grolet Opéra', lat:48.86797, lng:2.33324, emoji:'🍰',
  addr:'35 Avenue de l\'Opéra, 75002 Paris',
- desc:'La pasticceria dei frutti finti che sono dolci. Merenda di domenica: chiude alle 18 e i pezzi più famosi finiscono.',
+ desc:'La pasticceria dei frutti finti che sono dolci, in Avenue de l\'Opéra. Riserva: il popcorn lo prendete da Grolet al Meurice, domenica.',
  hours:'Chiude alle 18 · lunedì e martedì chiuso', price:'Pasticceria di lusso', visitTime:'15 min', zone:'Opéra',
- when:'Dom 16:05 ★', transport:[{line:'Metro 7',name:'Pyramides'},{line:'Metro 8',name:'Opéra'}],
+ when:'Riserva', transport:[{line:'Metro 7',name:'Pyramides'},{line:'Metro 8',name:'Opéra'}],
  more:['Non arrivate dopo le 17: i pezzi più famosi finiscono.','In fondo all\'avenue c\'è l\'Opéra Garnier, dove entrate lunedì.']},
 /* --- domenica · Champs-Élysées --- */
 {id:'concorde', cat:'monumenti', name:'Place de la Concorde', lat:48.8656, lng:2.3212, emoji:'🗿',
@@ -3800,7 +3807,7 @@ renderBudget();
 const DAYS = [
  {id:'d1', date:'DOMENICA 20 DICEMBRE', title:'Amonē, Orsay, Louvre, luci e Torre Eiffel di sera',
   facts:[['Orsay','14:30'],['Louvre','16:30'],['Sera','Bouillon Pigalle + mercatino']],
-  warn:['Orari fissi: Orsay alle 14:30 e Louvre alle 16:30 (prenotati). Grolet chiude alle 18.','Amonē è stretto: cordon bleu da asporto. Se il volo è in ritardo, saltatelo e andate dritti all\'Orsay.'],
+  warn:['Orari fissi: Orsay alle 14:30 e Louvre alle 16:30 (prenotati). Grolet al Meurice è aperto solo 12–18 e chiude lunedì e martedì: oggi è l\'unico giorno.','Amonē è stretto: cordon bleu da asporto. Se il volo è in ritardo, saltatelo e andate dritti all\'Orsay.'],
   rows:[
   {t:'08:00',k:'fly',title:'Volo Fiumicino → Paris-Beauvais',note:'Arrivo alle 11:05. Carta d\'imbarco sul telefono.'},
   {t:'11:05',k:'fly',title:'Atterraggio a Beauvais',note:'Uscite e seguite le indicazioni per la navetta Aérobus.'},
@@ -3811,9 +3818,9 @@ const DAYS = [
   {t:'13:45',k:'eat',must:1,title:'Amonē · cordon bleu al volo',note:'13 Rue Chappe, sotto il Sacré-Cœur. Fatevelo dare da asporto: avete 20 minuti.',p:'amone',q:'Amonē 13 Rue Chappe'},
   {t:'14:05',k:'move',title:'Metro 2 · Anvers → Pigalle, metro 12 → Solférino',note:'Circa 20 minuti, poi 5 minuti a piedi fino all\'Orsay.'},
   {t:'14:30',k:'see',must:1,title:'Musée d\'Orsay',note:'Prenotato alle 14:30. Impressionisti al 5° piano, Van Gogh e il grande orologio per la foto controluce.',p:'orsay',q:'Musée d\'Orsay'},
-  {t:'15:45',k:'move',title:'A piedi sul Pont Royal fino ad Avenue de l\'Opéra',note:'Circa 20 minuti.',see:'Dal ponte: Louvre da una parte, Torre Eiffel in fondo alla Senna.'},
-  {t:'16:05',k:'eat',must:1,title:'Cédric Grolet Opéra · merenda',note:'35 Avenue de l\'Opéra. Chiude alle 18 e i pezzi più famosi possono finire.',see:'In fondo all\'avenue c\'è l\'Opéra Garnier: domani ci entrate.',p:'grolet',q:'Cédric Grolet Opéra'},
-  {t:'16:20',k:'move',title:'A piedi fino alla Piramide',note:'5–10 minuti.'},
+  {t:'15:45',k:'move',title:'A piedi sulla Passerelle Senghor e nelle Tuileries fino a Rue de Castiglione',note:'Circa 15 minuti.',see:'Dalla passerella: Louvre da una parte, Torre Eiffel in fondo alla Senna.'},
+  {t:'16:00',k:'eat',must:1,title:'Cédric Grolet al Meurice · popcorn 🍿',note:'6 Rue de Castiglione, accanto alle Tuileries. Aperto mer–dom 12–18: domenica è l\'unico giorno buono. C\'è fila e i pezzi finiscono, chiedete subito del popcorn. Da asporto: avete 15 minuti.',see:'Davanti avete Place Vendôme, in fondo alla via.',p:'grolet_meurice',q:'Cédric Grolet Le Meurice 6 Rue de Castiglione'},
+  {t:'16:15',k:'move',title:'A piedi sotto i portici di Rue de Rivoli fino alla Piramide',note:'10–12 minuti.'},
   {t:'16:30',k:'see',must:1,title:'Louvre',note:'Prenotato alle 16:30, chiude alle 18. Puntate dritto su Gioconda e Nike di Samotracia (ala Denon), poi Venere di Milo.',see:'Foto alla Piramide entrando.',p:'louvre',q:'Musée du Louvre'},
   {t:'17:50',k:'move',title:'Metro 1 · Palais Royal → Champs-Élysées–Clemenceau',note:'Circa 10 minuti.'},
   {t:'18:05',k:'fun',title:'Grand Palais des Glaces',note:'Sessione 14–19, 32 €: pattinate fino alle 19 sotto la cupola di vetro.',p:'grand_palais',q:'Grand Palais'},
