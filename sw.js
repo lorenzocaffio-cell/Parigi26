@@ -1,5 +1,5 @@
 /* Service worker: tiene l'app disponibile anche senza rete */
-var CACHE = 'parigi-v13';
+var CACHE = 'parigi-v15';
 var SHELL = ['./', './index.html', './manifest.json', './icon-180.png', './icon-512.png'];
 
 self.addEventListener('install', function(e){
